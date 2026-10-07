@@ -1,12 +1,8 @@
 import os
 import re
-
 from groq import Groq
 from sentence_transformers import SentenceTransformer
-
-# adjust these imports to how you run the project (from the project root)
 from ..BaseLLM import BaseLLMProvider, EmbeddingResponse, LLMResponse
-
 from ...logs.logs import logger
 
 
@@ -19,27 +15,31 @@ class QwenProvider(BaseLLMProvider):
         embed_model_name: str = "Qwen/Qwen3-Embedding-0.6B",
         api_key: str | None = None,
         timeout: int = 120,
-        **kwargs,
-    ):
+        **kwargs,):
         super().__init__(
             embed_model_name=embed_model_name,
-            model_name=model_name or os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
-            api_key=api_key or os.getenv("GROQ_API_KEY"),
+            model_name=os.getenv("GROQ_MODEL"),
+            api_key=os.getenv("GROQ_API_KEY"),
             timeout=timeout,
-            **kwargs,
-        )
+            **kwargs,)
         if not self.api_key:
             raise ValueError("GROQ_API_KEY is not set")
+        try:
 
-        self.client = Groq(api_key=self.api_key, timeout=self.timeout)
-        self._embedder: SentenceTransformer | None = None  # loaded on first use
+            self.client = Groq(api_key=self.api_key, timeout=self.timeout)
+            self._embedder: SentenceTransformer | None = None  # loaded on first use lazy loading
+        except Exception as e:
+            logger.exception("[QwenProvider] Failed to initialize Groq client: %s", e)
+            raise
 
     @property
     def embedder(self) -> SentenceTransformer:
-        # lazy load: the model is heavy, so only load it when embed() is called
+        # lazy load: the model is heavy, so only load it when embed() is called and save it in the memory
         if self._embedder is None:
             self._embedder = SentenceTransformer(self.embed_model_name)
+        #first call of the embeder will enter the if condition 
         return self._embedder
+    
 
     def is_available(self) -> bool:
         try:
@@ -58,8 +58,19 @@ class QwenProvider(BaseLLMProvider):
     ) -> LLMResponse:
         messages = []
         if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        messages.append({"role": "user", "content": prompt})
+            messages.append(
+                {
+                    #This is an instruction about how the LLM should behave.
+                    "role": "system", 
+                    "content": system_prompt
+                }
+            )
+        messages.append(
+            {
+                "role": "user", 
+                "content": prompt
+            }
+        )
 
         response = self.client.chat.completions.create(
             model=self.model_name,
@@ -76,11 +87,13 @@ class QwenProvider(BaseLLMProvider):
             content=text,
             model=self.model_name,
             provider="qwen",
+            #converts object to dictionary, so that it can be serialized to JSON(pydantic v2 validate the datatypes)
             raw=response.model_dump(),
         )
 
     def embed(self, text: str, is_query: bool = False) -> EmbeddingResponse:
         # Qwen3-Embedding is instruction-aware: queries use the "query" prompt
+        # which tells the model that this text is a search query.
         extra = {"prompt_name": "query"} if is_query else {}
         vector = self.embedder.encode(text, normalize_embeddings=True, **extra)
 
