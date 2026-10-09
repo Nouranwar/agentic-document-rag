@@ -1,0 +1,5 @@
+sqlalchemy
+asyncpg
+pgvector
+python-dotenv
+

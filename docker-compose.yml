@@ -1,0 +1,17 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:0.8.0-pg17
+    container_name: agentic_rag_pgvector_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=rag_db
+    restart: always
+
+volumes:
+  pgvector_data:
+
