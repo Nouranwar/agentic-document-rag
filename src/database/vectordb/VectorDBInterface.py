@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import List
-from models.db_schemes import RetrievedDocument
+from src.models import RetrievedDocument
 
 class VectorDBInterface(ABC):
 
@@ -8,9 +8,6 @@ class VectorDBInterface(ABC):
     def connect(self):
         pass
 
-    @abstractmethod
-    def disconnect(self):
-        pass
 
     @abstractmethod
     def create_collection(self, collection_name: str, 

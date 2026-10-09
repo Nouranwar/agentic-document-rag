@@ -1,5 +1,4 @@
-sqlalchemy
-asyncpg
-pgvector
+python-docx
+pypdf
+psycopg[binary,pool]
 python-dotenv
-
