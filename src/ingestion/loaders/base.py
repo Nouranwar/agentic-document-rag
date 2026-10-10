@@ -5,6 +5,8 @@ from src.models import Document
 import hashlib
 
 class BaseLoader(ABC):
+    extensions: ClassVar[tuple[str, ...]] = ()
+
     @abstractmethod
     def extract_text(self, path: Path) -> str:
         pass

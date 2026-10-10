@@ -2,10 +2,7 @@ import os
 import sys
 from dotenv import load_dotenv
 
-# Load environment variables
-load_dotenv()
-
-# We need this to ensure imports work from the root directory
+# Allow imports from the project root
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.database.connection import Database
@@ -18,92 +15,61 @@ from src.ingestion.chunker import FixedSizeChunker
 from src.llm.llm_factory import LLMFactory
 from src.config import settings
 
+DOCS_FOLDER = "docs"
+# Only files with these extensions are ingested
+ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
+COLLECTION_NAME = "documents_collection"
+EMBEDDING_SIZE = 1024  # Qwen3-Embedding-0.6B output size
+DEFAULT_DB_URL = "postgresql://postgres:postgres@localhost:5434/rag_db"
+
+
 class VectorDBConfig:
     VECTOR_DB_DISTANCE_METHOD = "cosine"
-    # Qwen text-embedding-v1 size is usually 1536
-    EMBEDDING_MODEL_SIZE = 1536
+    EMBEDDING_MODEL_SIZE = EMBEDDING_SIZE
 
-def main(file_path):
-    print(f"1. Loading and processing document: {file_path}")
-    pipeline = DocumentPipeline(
-        loader_factory=LoaderFactory(),
-        cleaner=TextCleaner(),
-        chunker=FixedSizeChunker(chunk_size=settings.chunk_size, overlap=settings.chunk_overlap)
-    )
-    
-    try:
-        processed_doc = pipeline.process(file_path)
-    except Exception as e:
-        print(f"Failed to process document: {e}")
-        return
 
-    print(f"   -> Found {len(processed_doc.chunks)} chunks.")
-
-    print("\n2. Generating embeddings using LLM (Qwen)...")
-    # Ensure you have your api key in .env (e.g. DASHSCOPE_API_KEY)
-    llm = LLMFactory.create("qwen") 
-    
-    texts = []
-    vectors = []
-    chunk_ids = []
-    
-    for chunk in processed_doc.chunks:
-        texts.append(chunk.content)
-        chunk_ids.append(chunk.id)
-        
-        # Embed each chunk
+def embed_chunks(llm, chunks):
+    """Embed each chunk and return (texts, vectors, ids) for the successful ones."""
+    texts, vectors, ids = [], [], []
+    for chunk in chunks:
         resp = llm.embed_safe(chunk.content)
         if resp and resp.embedding:
+            texts.append(chunk.content)
             vectors.append(resp.embedding)
-        else:
-            print(f"Warning: embedding failed for chunk {chunk.id}, using dummy vector for test.")
-            vectors.append([0.1] * VectorDBConfig.EMBEDDING_MODEL_SIZE)
-    
-    if len(vectors) == 0:
-        print("No vectors generated.")
-        return
+            ids.append(chunk.id)
+    return texts, vectors, ids
 
-    print("\n3. Connecting to VectorDB and inserting...")
-    # Use the DB URL from settings (or fallback to your local one)
-    db_url = settings.database_url or "postgresql://postgres:postgres@localhost:5434/rag_db"
-    db = Database(dsn=db_url)
-    
+
+def main():
+    load_dotenv()
+
+    llm = LLMFactory.create("qwen")
+    llm.api_key = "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"
+    pipeline = DocumentPipeline(LoaderFactory(), TextCleaner(), FixedSizeChunker(500, 50))
+
+    db = Database(dsn= DEFAULT_DB_URL)
     with db:
         factory = VectorDBProviderFactory(config=VectorDBConfig(), db_client=db)
         provider = factory.create(VectorDBEnums.PGVECTOR.value)
-        
         provider.connect()
-        
-        collection_name = "documents_collection"
-        embedding_size = len(vectors[0])
-        
-        print(f"   -> Ensuring collection '{collection_name}' exists...")
-        provider.create_collection(
-            collection_name=collection_name, 
-            embedding_size=embedding_size, 
-            do_reset=False
-        )
-        
-        print(f"   -> Inserting {len(vectors)} chunks into VectorDB...")
-        provider.insert_many(
-            collection_name=collection_name,
-            texts=texts,
-            vectors=vectors,
-            record_ids=chunk_ids,
-            batch_size=50
-        )
-        
-    print("\n✅ Successfully ingested the document into VectorDB!")
+        provider.create_collection(COLLECTION_NAME, embedding_size=EMBEDDING_SIZE)
+
+        for filename in sorted(os.listdir(DOCS_FOLDER)):
+            file_path = os.path.join(DOCS_FOLDER, filename)
+            if not os.path.isfile(file_path):
+                continue
+            if os.path.splitext(filename)[1].lower() not in ALLOWED_EXTENSIONS:
+                continue
+
+            print(f"\nProcessing file: {filename}...")
+            doc = pipeline.process(file_path)
+            texts, vectors, ids = embed_chunks(llm, doc.chunks)
+
+            if vectors:
+                provider.insert_many(COLLECTION_NAME, texts, vectors,
+                                     file_names=[filename] * len(texts), record_ids=ids)
+                print(f"Inserted {len(vectors)} chunks into the database.")
+
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python scripts/ingest_doc.py <path_to_file>")
-        sys.exit(1)
-        
-    file_path = sys.argv[1]
-    if not os.path.exists(file_path):
-        print(f"Error: File '{file_path}' not found.")
-        sys.exit(1)
-        
-    main(file_path)
-
+    main()

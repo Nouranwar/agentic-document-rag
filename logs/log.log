@@ -32,3 +32,7 @@
 2026-10-06 15:05:12,467 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
 2026-10-06 15:05:12,487 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
 2026-10-06 15:05:15,309 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 00:04:48,554 - uvicorn - INFO - Creating collection: documents_collection
+2026-10-11 00:19:32,518 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 00:24:43,072 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 00:24:44,136 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']

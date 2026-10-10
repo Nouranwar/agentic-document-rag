@@ -1,4 +1,9 @@
+python-dotenv
 python-docx
 pypdf
 psycopg[binary,pool]
-python-dotenv
+sqlalchemy
+groq
+sentence-transformers
+numpy<2.0.0
+pydantic

@@ -12,7 +12,7 @@ class PgVectorTableSchemeEnums(Enum):
     TEXT = 'text'
     VECTOR = 'vector'
     CHUNK_ID = 'chunk_id'
-    METADATA = 'metadata'
+    FILE_NAME = 'file_name'
     _PREFIX = 'pgvector'
 
 class PgVectorDistanceMethodEnums(Enum):
