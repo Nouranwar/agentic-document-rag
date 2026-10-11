@@ -12,7 +12,7 @@ class Document:
     metadata: dict[str, Any] = field(default_factory=dict)
     content_hash: str = ""
     id: str = field(default_factory=lambda: str(uuid4()))
-    uploaded_at: datetime | None = None   # set by the database
+    uploaded_at: datetime | None = None
     updated_at: datetime | None = None
     deleted_at: datetime | None = None
 

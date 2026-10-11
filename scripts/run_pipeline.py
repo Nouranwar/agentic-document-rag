@@ -3,12 +3,11 @@ from pathlib import Path
 
 from src.config import settings
 from src.database.connection import Database
-from src.exceptions import DuplicateDocumentError
 from src.ingestion.chunker import FixedSizeChunker
 from src.ingestion.pipeline import DocumentPipeline
 from src.repositories.postgres import PostgresDocumentRepository
 
-FILE_PATH = "data/raw/myfile.pdf"   # .pdf, .docx or .txt
+FILE_PATH = "data/raw/The-History-of-Artificial-Intelligence.pdf"   # .pdf, .docx or .txt
 SAVE_TO_DB = True                  # False = preview only, True = store in Postgres
 CHUNK_SIZE = settings.chunk_size
 CHUNK_OVERLAP = settings.chunk_overlap
