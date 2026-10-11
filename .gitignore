@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 data/raw/
 data/sample_documents
+scripts/smoke_test_crud.py
