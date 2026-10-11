@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from src.models import Document, DocumentChunk
+from datetime import datetime
 
 class BaseChunker(ABC):
     def __init__(self, chunk_size: int, chunk_overlap: int):
@@ -35,12 +36,10 @@ class FixedSizeChunker(BaseChunker):
                         document_id=document.id,
                         content=content,
                         chunk_index=index,
-                        metadata={
-                            "filename": document.filename,
-                            "file_type": document.file_type,
-                            "start_char": start,
-                            "end_char": end,
-                        },
+                        start_char=start,
+                        end_char=end,
+                        metadata={},
+                        created_at=datetime.now()
                     )
                 )
                 index += 1
