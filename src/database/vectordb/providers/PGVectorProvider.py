@@ -1,24 +1,14 @@
 from ..VectorDBInterface import VectorDBInterface
-from ..VectorDBEnums import (DistanceMethodEnums, PgVectorTableSchemeEnums, 
-                             PgVectorDistanceMethodEnums)
+from ..VectorDBEnums import PgVectorTableSchemeEnums
 import logging
 from src.models import RetrievedDocument
 
 class PGVectorProvider(VectorDBInterface):
 
-    def __init__(self, db_client, default_vector_size: int = 786,
-                       distance_method: str = None):
+    def __init__(self, db_client, default_vector_size: int = 786):
         
         self.db_client = db_client 
         self.default_vector_size = default_vector_size
-
-        if distance_method == DistanceMethodEnums.COSINE.value:
-            distance_method = PgVectorDistanceMethodEnums.COSINE.value
-        elif distance_method == DistanceMethodEnums.DOT.value:
-            distance_method = PgVectorDistanceMethodEnums.DOT.value
-
-        self.pgvector_table_prefix = PgVectorTableSchemeEnums._PREFIX.value
-        self.distance_method = distance_method
 
         self.logger = logging.getLogger("uvicorn")
 
@@ -39,14 +29,13 @@ class PGVectorProvider(VectorDBInterface):
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
                 self.logger.info(f"Deleting collection: {collection_name}")
-                # Safe to format table name if it's strictly alphanumeric/underscores
                 cur.execute(f'DROP TABLE IF EXISTS {collection_name}')
             conn.commit()
         return True
 
     def create_collection(self, collection_name: str,
                                 embedding_size: int,
-                                do_reset: bool = False):
+                                do_reset: bool = True):
         if do_reset:
             self.delete_collection(collection_name=collection_name)
 
@@ -67,6 +56,33 @@ class PGVectorProvider(VectorDBInterface):
             return True
 
         return False
+
+    def insert_one(self, collection_name: str, text: str, vector: list,
+                            metadata: dict = None, 
+                            record_id: str = None):
+            
+            if not self.is_collection_existed(collection_name):
+                self.logger.error(f"Can not insert new record to non-existed collection: {collection_name}")
+                return False
+            
+            try:
+                _ = self.client.upload_records(
+                    collection_name=collection_name,
+                    records=[
+                        models.Record(
+                            id=[record_id],
+                            vector=vector,
+                            payload={
+                                "text": text, "metadata": metadata
+                            }
+                        )
+                    ]
+                )
+            except Exception as e:
+                self.logger.error(f"Error while inserting batch: {e}")
+                return False
+
+            return True
 
     def insert_many(self, collection_name: str, texts: list,
                          vectors: list, file_names: list = None,

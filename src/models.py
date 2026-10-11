@@ -27,7 +27,6 @@ class ProcessedDocument:
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
 
-@dataclass
 class RetrievedDocument(BaseModel):
     text: str
     score: float

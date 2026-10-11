@@ -7,7 +7,6 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.database.connection import Database
 from src.database.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
-from src.database.vectordb.VectorDBEnums import VectorDBEnums
 from src.ingestion.pipeline import DocumentPipeline
 from src.ingestion.loaders.factory import LoaderFactory
 from src.ingestion.cleaner import TextCleaner
@@ -16,20 +15,14 @@ from src.llm.llm_factory import LLMFactory
 from src.config import settings
 
 DOCS_FOLDER = "docs"
-# Only files with these extensions are ingested
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
 COLLECTION_NAME = "documents_collection"
-EMBEDDING_SIZE = 1024  # Qwen3-Embedding-0.6B output size
+EMBEDDING_SIZE = 1024  
 DEFAULT_DB_URL = "postgresql://postgres:postgres@localhost:5434/rag_db"
 
 
-class VectorDBConfig:
-    VECTOR_DB_DISTANCE_METHOD = "cosine"
-    EMBEDDING_MODEL_SIZE = EMBEDDING_SIZE
-
 
 def embed_chunks(llm, chunks):
-    """Embed each chunk and return (texts, vectors, ids) for the successful ones."""
     texts, vectors, ids = [], [], []
     for chunk in chunks:
         resp = llm.embed_safe(chunk.content)
@@ -49,8 +42,8 @@ def main():
 
     db = Database(dsn= DEFAULT_DB_URL)
     with db:
-        factory = VectorDBProviderFactory(config=VectorDBConfig(), db_client=db)
-        provider = factory.create(VectorDBEnums.PGVECTOR.value)
+        factory = VectorDBProviderFactory(embedding_size=EMBEDDING_SIZE, db_client=db)
+        provider = factory.create()
         provider.connect()
         provider.create_collection(COLLECTION_NAME, embedding_size=EMBEDDING_SIZE)
 

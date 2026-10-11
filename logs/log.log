@@ -32,7 +32,986 @@
 2026-10-06 15:05:12,467 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
 2026-10-06 15:05:12,487 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
 2026-10-06 15:05:15,309 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+<<<<<<< HEAD
 2026-10-11 00:04:48,554 - uvicorn - INFO - Creating collection: documents_collection
 2026-10-11 00:19:32,518 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
 2026-10-11 00:24:43,072 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
 2026-10-11 00:24:44,136 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+=======
+2026-10-07 13:11:06,786 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.474252 seconds
+2026-10-07 13:11:07,268 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.883569 seconds
+2026-10-07 13:11:08,155 - root - ERROR - [QwenProvider] Groq is not reachable
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1007, in request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 46, in is_available
+    self.client.models.list()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\resources\models.py", line 89, in list
+    return self._get(
+           ~~~~~~~~~^
+        "/openai/v1/models",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=ModelListResponse,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1215, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1039, in request
+    raise APIConnectionError(request=request) from err
+groq.APIConnectionError: Connection error.
+2026-10-07 13:11:08,290 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:11:08,290 - root - ERROR - [QwenProvider] embed() failed
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 71, in embed_safe
+    return self.embed(embed, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 90, in embed
+    vector = self.embedder.encode(text, normalize_embeddings=True, **extra)
+             ^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 39, in embedder
+    self._embedder = SentenceTransformer(self.embed_model_name)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        model_name_or_path=model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        default_prompt_name=default_prompt_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 262, in __init__
+    first_param = next(self[0].parameters(), None)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'parameters'
+2026-10-07 13:12:08,794 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.448760 seconds
+2026-10-07 13:12:32,697 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.898437 seconds
+2026-10-07 13:12:45,626 - root - ERROR - [QwenProvider] Groq is not reachable
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1007, in request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 46, in is_available
+    self.client.models.list()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\resources\models.py", line 89, in list
+    return self._get(
+           ~~~~~~~~~^
+        "/openai/v1/models",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=ModelListResponse,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1215, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1039, in request
+    raise APIConnectionError(request=request) from err
+groq.APIConnectionError: Connection error.
+2026-10-07 13:12:45,703 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:12:45,704 - root - ERROR - [QwenProvider] embed() failed
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 71, in embed_safe
+    return self.embed(embed, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 90, in embed
+    vector = self.embedder.encode(text, normalize_embeddings=True, **extra)
+             ^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 39, in embedder
+    self._embedder = SentenceTransformer(self.embed_model_name)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        model_name_or_path=model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        default_prompt_name=default_prompt_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 262, in __init__
+    first_param = next(self[0].parameters(), None)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'parameters'
+2026-10-07 13:16:10,404 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.416082 seconds
+2026-10-07 13:16:44,750 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.930575 seconds
+2026-10-07 13:17:30,566 - root - ERROR - [QwenProvider] Groq is not reachable
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 156, in _connect
+    stream = stream.start_tls(**kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1007, in request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 46, in is_available
+    self.client.models.list()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\resources\models.py", line 89, in list
+    return self._get(
+           ~~~~~~~~~^
+        "/openai/v1/models",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=ModelListResponse,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1215, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1039, in request
+    raise APIConnectionError(request=request) from err
+groq.APIConnectionError: Connection error.
+2026-10-07 13:17:30,578 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:17:30,578 - root - ERROR - [QwenProvider] embed() failed
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 71, in embed_safe
+    return self.embed(embed, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 90, in embed
+    vector = self.embedder.encode(text, normalize_embeddings=True, **extra)
+             ^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 39, in embedder
+    self._embedder = SentenceTransformer(self.embed_model_name)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        model_name_or_path=model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        default_prompt_name=default_prompt_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 262, in __init__
+    first_param = next(self[0].parameters(), None)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'parameters'
+2026-10-07 13:18:24,511 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.396452 seconds
+2026-10-07 13:18:36,953 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.900543 seconds
+2026-10-07 13:18:49,884 - root - ERROR - [QwenProvider] Groq is not reachable
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1007, in request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 46, in is_available
+    self.client.models.list()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\resources\models.py", line 89, in list
+    return self._get(
+           ~~~~~~~~~^
+        "/openai/v1/models",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=ModelListResponse,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1215, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1039, in request
+    raise APIConnectionError(request=request) from err
+groq.APIConnectionError: Connection error.
+2026-10-07 13:18:49,899 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:18:49,899 - root - ERROR - [QwenProvider] embed() failed
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 71, in embed_safe
+    return self.embed(embed, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 90, in embed
+    vector = self.embedder.encode(text, normalize_embeddings=True, **extra)
+             ^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 39, in embedder
+    self._embedder = SentenceTransformer(self.embed_model_name)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        model_name_or_path=model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        default_prompt_name=default_prompt_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\sentence_transformers\base\model.py", line 262, in __init__
+    first_param = next(self[0].parameters(), None)
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'parameters'
+2026-10-07 13:19:27,040 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.467038 seconds
+2026-10-07 13:19:27,509 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.971923 seconds
+2026-10-07 13:19:28,482 - root - ERROR - [QwenProvider] Groq is not reachable
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1007, in request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\llmProvider\Qwen.py", line 46, in is_available
+    self.client.models.list()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\resources\models.py", line 89, in list
+    return self._get(
+           ~~~~~~~~~^
+        "/openai/v1/models",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        cast_to=ModelListResponse,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1215, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\.venv\Lib\site-packages\groq\_base_client.py", line 1039, in request
+    raise APIConnectionError(request=request) from err
+groq.APIConnectionError: Connection error.
+2026-10-07 13:19:28,491 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:19:28,850 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 13:19:28,889 - huggingface_hub.utils._http - WARNING - '[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/./sentence_bert_config.json
+2026-10-07 13:19:28,889 - huggingface_hub.utils._http - WARNING - Retrying in 1s [Retry 1/5].
+2026-10-07 13:19:30,219 - huggingface_hub.utils._http - WARNING - '[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/./sentence_bert_config.json
+2026-10-07 13:19:30,219 - huggingface_hub.utils._http - WARNING - Retrying in 2s [Retry 2/5].
+2026-10-07 13:19:32,643 - huggingface_hub.utils._http - WARNING - '[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/./sentence_bert_config.json
+2026-10-07 13:19:32,643 - huggingface_hub.utils._http - WARNING - Retrying in 4s [Retry 3/5].
+2026-10-07 13:19:48,915 - huggingface_hub.utils._http - WARNING - '[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/./sentence_bert_config.json
+2026-10-07 13:19:48,915 - huggingface_hub.utils._http - WARNING - Retrying in 8s [Retry 4/5].
+2026-10-07 13:20:07,708 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:07,709 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 13:20:09,803 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:10,542 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:11,759 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:12,958 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:14,962 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:16,488 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:18,194 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:20,894 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:20:25,228 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:20:29,147 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:20:29,543 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:31,830 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 13:20:35,226 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:20:35,441 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:20:35,503 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 13:20:36,034 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:20:36,439 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:20:36,455 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 13:20:40,155 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 13:21:53,206 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 13:21:53,209 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:21:54,067 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-10-07 13:21:54,296 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:21:54,386 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 13:21:54,686 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:21:54,687 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 13:21:54,770 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 13:21:54,771 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 13:21:55,200 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:21:55,416 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 13:21:55,676 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:21:55,798 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 13:21:56,027 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:21:56,127 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 13:21:56,370 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:56,638 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:56,964 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:57,279 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:57,515 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:57,784 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:58,272 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:58,502 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:21:58,726 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:21:58,990 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:22:00,635 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:22:00,934 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 13:22:01,204 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 13:22:01,900 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:22:02,101 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:22:02,373 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 13:22:02,677 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:22:02,887 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:22:02,906 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 13:22:05,648 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 13:23:37,439 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 13:23:37,446 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 13:23:38,321 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:23:38,322 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 13:23:38,430 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 13:23:38,668 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:23:38,833 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 13:23:38,836 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 13:23:39,077 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:23:39,164 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 13:23:39,449 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:23:39,552 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 13:23:40,063 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:23:40,309 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 13:23:40,574 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:40,796 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:41,181 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:41,563 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:41,804 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:42,008 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:42,282 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:42,514 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:42,732 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:23:42,963 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:23:44,326 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:23:44,564 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:44,929 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 13:23:45,514 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:23:45,740 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 13:23:45,870 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 13:23:46,065 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 13:23:46,408 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 13:23:46,415 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 13:23:50,406 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:22:00,012 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:22:00,050 - root - ERROR - [QwenProvider] embed() failed
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 70, in embed_safe
+    self._validate_prompt(embed)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 57, in _validate_prompt
+    raise ValueError(f"Prompt exceeds {MAX_PROMPT_LENGTH} characters")
+ValueError: Prompt exceeds 500 characters
+2026-10-07 14:24:46,017 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:24:46,026 - root - ERROR - [QwenProvider] embed() failed
+Traceback (most recent call last):
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 70, in embed_safe
+    self._validate_prompt(embed)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Aya\Desktop\furniture project\agentic-document-rag-main\agentic-document-rag-system\src\llm\BaseLLM.py", line 57, in _validate_prompt
+    raise ValueError(f"Prompt exceeds {MAX_PROMPT_LENGTH} characters")
+ValueError: Prompt exceeds 500 characters
+2026-10-07 14:27:38,174 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:27:38,190 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:27:39,289 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:27:39,290 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:27:39,405 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:27:39,634 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:27:39,729 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:27:39,731 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:27:39,923 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:27:40,022 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:27:40,261 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:27:40,358 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:27:40,601 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:27:40,683 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:27:40,889 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:41,131 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:41,385 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:41,608 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:41,861 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:42,100 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:42,353 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:42,577 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:42,808 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:27:43,139 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:27:45,707 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:27:45,990 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:46,274 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:27:47,251 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:27:47,453 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:27:47,585 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:27:47,855 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:27:48,170 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:27:48,215 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:28:36,116 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:35:11,838 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:35:11,850 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:35:12,654 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:35:12,655 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:35:12,776 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:35:12,966 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:35:13,028 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:35:13,030 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:35:13,297 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:35:13,412 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:35:13,602 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:35:13,721 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:35:13,932 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:35:14,037 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:35:14,245 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:14,495 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:14,760 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:14,996 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:15,222 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:15,428 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:15,710 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:15,956 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:16,175 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:35:16,458 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:35:17,935 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:35:18,170 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:18,426 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:35:18,968 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:35:19,203 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:35:19,318 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:35:19,524 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:35:19,775 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:35:19,799 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:36:04,216 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:36:53,699 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:36:53,706 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:36:54,417 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:36:54,418 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:36:54,505 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:36:54,726 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:36:54,819 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:36:54,821 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:36:55,016 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:36:55,082 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:36:55,344 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:36:55,438 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:36:55,686 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:36:55,808 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:36:56,028 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:56,251 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:56,493 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:56,731 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:56,921 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:57,126 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:57,383 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:57,613 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:57,857 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:36:58,106 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:36:59,372 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:36:59,632 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:36:59,866 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:37:00,328 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:37:00,590 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:37:00,682 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:37:00,880 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:37:01,134 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:37:01,151 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:37:41,983 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:39:14,635 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.384167 seconds
+2026-10-07 14:39:23,127 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:39:23,131 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:39:23,969 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:39:23,969 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:39:24,049 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:39:24,237 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:39:24,359 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:39:24,360 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:39:24,585 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:39:24,710 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:39:24,924 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:39:25,102 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:39:25,326 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:39:25,438 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:39:25,703 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:25,949 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:31,552 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:40,252 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:40,640 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:40,846 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:41,078 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:41,299 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:41,527 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:39:41,853 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:39:43,411 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:39:43,658 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:43,874 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:39:44,404 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:39:44,708 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:39:44,776 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:39:45,053 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:39:45,385 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:39:45,405 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:40:31,110 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:42:12,277 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:42:12,282 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:42:21,363 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:42:21,364 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:42:21,465 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:42:21,738 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:42:21,792 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:42:21,795 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:42:22,075 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:42:22,168 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:42:22,453 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:42:22,513 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:42:22,721 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:42:22,842 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:42:23,140 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:23,394 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:23,664 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:23,914 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:24,181 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:24,424 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:24,715 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:24,974 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:25,214 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:42:25,457 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:42:27,943 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:42:28,191 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:28,420 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:42:29,605 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:42:29,857 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:42:29,956 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:42:30,164 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:42:30,423 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:42:30,432 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:43:37,362 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:44:53,044 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:44:53,058 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:44:53,762 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:44:53,763 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:44:53,871 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:44:54,085 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:44:54,198 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:44:54,215 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:44:54,489 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:44:54,582 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:44:54,814 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:44:54,971 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:44:55,211 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:44:55,362 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:44:55,614 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:55,814 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:56,013 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:56,257 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:56,486 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:56,728 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:57,051 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:57,277 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:44:57,549 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:44:57,755 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:45:00,339 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:45:00,577 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:45:00,830 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:45:01,690 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:45:01,933 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:45:02,038 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:45:02,272 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:45:02,538 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:45:02,541 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:46:26,481 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 14:47:38,978 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 14:47:38,982 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 14:47:39,690 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:47:39,691 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 14:47:39,782 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:47:40,019 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:47:40,122 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:47:40,125 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 14:47:40,324 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:47:40,429 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 14:47:40,636 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:47:40,750 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 14:47:41,065 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:47:41,176 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 14:47:41,453 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:41,731 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:41,955 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:42,183 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:42,412 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:42,639 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:42,877 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:43,143 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:43,369 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:47:43,608 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:47:46,334 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:47:46,573 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:46,815 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 14:47:47,933 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:47:48,168 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 14:47:48,291 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 14:47:48,633 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 14:47:48,845 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 14:47:48,856 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 14:48:45,328 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-07 18:29:10,240 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-07 18:29:10,275 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-07 18:29:10,997 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 18:29:10,998 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-07 18:29:11,092 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 18:29:11,305 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 18:29:11,349 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 18:29:11,384 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-07 18:29:11,566 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 18:29:11,713 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-07 18:29:12,073 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 18:29:12,161 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-07 18:29:12,406 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 18:29:12,492 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-07 18:29:12,778 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:13,011 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:13,221 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:13,579 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:13,872 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:14,146 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:14,612 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:14,920 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:15,215 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 18:29:15,627 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 18:29:17,670 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 18:29:18,092 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:18,387 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-07 18:29:19,166 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 18:29:19,412 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-07 18:29:19,504 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-07 18:29:20,397 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-07 18:29:20,747 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-07 18:29:20,754 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-07 18:29:43,963 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+>>>>>>> d823691ee414458754874c5aa7ba073b2655fbd0
+2026-10-11 02:03:26,249 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:03:33,677 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:03:34,433 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:06:30,946 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:06:39,007 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:06:39,466 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:06:40,554 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 02:46:58,640 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:47:06,433 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:47:06,960 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:51:16,347 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:51:24,373 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:51:25,210 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:51:26,590 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 02:52:27,126 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:52:35,183 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:52:35,705 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:52:36,869 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 02:59:28,755 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:59:36,561 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:59:37,088 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:59:38,788 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 12:00:24,621 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 12:00:30,350 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-11 12:00:30,356 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 12:06:24,740 - uvicorn - INFO - Deleting collection: documents_collection
+2026-10-11 12:06:24,780 - uvicorn - INFO - Creating collection: documents_collection
+2026-10-11 12:06:25,976 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 12:06:31,096 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-11 12:06:31,100 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 12:24:13,299 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 12:24:18,592 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-11 12:24:18,596 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 12:24:19,745 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 13:22:32,834 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 13:22:46,886 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 13:22:47,826 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 13:22:50,939 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

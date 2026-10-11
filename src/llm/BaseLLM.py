@@ -4,7 +4,8 @@ from typing import Optional
 from dataclasses import dataclass
 from ..logs.logs import logger
 
-MAX_PROMPT_LENGTH = 500 
+MAX_PROMPT_LENGTH = 8000   # generation prompt = question + retrieved context
+MAX_EMBED_LENGTH = 4000    # one chunk or one query
 
 
 # normalizing the response from different LLM providers
@@ -75,4 +76,4 @@ class BaseLLMProvider(ABC):
 
     def get_langchain_model(self, tools: Optional[list] = None):
         """Returns a LangChain compatible model, optionally bound with tools."""
-        raise None
+        raise NotImplementedError
