@@ -11,9 +11,9 @@ class DocumentPipeline:
         cleaner: BaseCleaner | None = None,
         chunker: BaseChunker | None = None,
     ):
-        self.loader_factory = loader_factory
-        self.cleaner = cleaner
-        self.chunker = chunker
+        self.loader_factory = loader_factory or LoaderFactory()
+        self.cleaner = cleaner or TextCleaner()
+        self.chunker = chunker or FixedSizeChunker(settings.chunk_size, settings.chunk_overlap)
 
     def process(self, file_path: str) -> ProcessedDocument:
         document = self.loader_factory.load(file_path)
