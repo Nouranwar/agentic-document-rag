@@ -13,36 +13,30 @@ SYSTEM_PROMPT = (
 
 
 class RAGPipeline:
-    """Retrieve with the provider's embeddings, answer with the provider's LLM,
-    and improve over time from user feedback."""
+    """Embed the question, retrieve already-stored chunks from the vector DB,
+    answer with the provider's LLM, and improve over time from user feedback.
+
+    Documents are never embedded or inserted here: their embeddings already live
+    in the database. Only the query is embedded, and it must be embedded with the
+    same model that produced the stored vectors.
+    """
 
     def __init__(
         self,
         llm: BaseLLMProvider,
+        vector_db_provider,
+        collection_name: str = "documents_collection",
         feedback_store: FeedbackStore | None = None,
-        feedback_weight: float = 0.05,
+        feedback_weight: float = 0.05,  # how strongly feedback moves the ranking
+        candidate_factor: int = 3,      # over-fetch so feedback can reorder candidates
     ):
         self.llm = llm
-        self.docs: list[str] = []
-        self.keys: list[str] = []
-        self.doc_vecs: np.ndarray | None = None
+        self.db = vector_db_provider
+        self.collection_name = collection_name
         self.feedback_store = feedback_store or FeedbackStore()
-        self.feedback_weight = feedback_weight  # how strongly feedback moves the ranking
+        self.feedback_weight = feedback_weight
+        self.candidate_factor = candidate_factor
         self._interactions: dict[str, dict] = {}
-
-    # ---------- indexing ----------
-    def index(self, docs: list[str]) -> np.ndarray:
-        vectors = []
-        for doc in docs:
-            resp = self.llm.embed_safe(doc)
-            if resp is None:
-                raise RuntimeError(f"Embedding failed for document: {doc[:50]}")
-            vectors.append(resp.embedding)
-
-        self.docs = docs
-        self.keys = [chunk_key(d) for d in docs]
-        self.doc_vecs = np.array(vectors)
-        return self.doc_vecs
 
     def embed_query(self, query: str) -> np.ndarray:
         resp = self.llm.embed_safe(query, is_query=True)
@@ -51,21 +45,38 @@ class RAGPipeline:
         return np.array(resp.embedding)
 
     # ---------- retrieval ----------
+    def _fetch(self, q: np.ndarray, limit: int) -> list:
+        hits = self.db.search_by_vector(
+            collection_name=self.collection_name,
+            vector=q.tolist(),
+            limit=limit,
+        )
+        if not isinstance(hits, (list, tuple)):
+            raise RuntimeError(
+                f"search_by_vector returned {hits!r} for collection "
+                f"'{self.collection_name}'. Likely causes: the collection name "
+                f"doesn't match the one used at ingestion, or the query vector "
+                f"size ({q.shape[0]}) differs from the stored vectors' size "
+                "(different embedding model). See the provider's log output."
+            )
+        return list(hits)
+
     def _search(self, q: np.ndarray, k: int) -> list[tuple[str, float]]:
-        if self.doc_vecs is None:
-            raise RuntimeError("Call index() before retrieve().")
-        scores = self.doc_vecs @ q  # cosine similarity (vectors are normalized)
+        hits = self._fetch(q, k * self.candidate_factor)
 
         # learn from feedback: boost chunks that satisfied similar questions,
         # push down chunks that led to unsatisfied answers
         adjustments = self.feedback_store.adjustments(q)
-        if adjustments:
-            for i, key in enumerate(self.keys):
-                if key in adjustments:
-                    scores[i] += self.feedback_weight * float(np.clip(adjustments[key], -1, 1))
+        scored = []
+        for hit in hits:
+            score = float(hit.score)
+            adj = adjustments.get(chunk_key(hit.text)) if adjustments else None
+            if adj is not None:
+                score += self.feedback_weight * float(np.clip(adj, -1, 1))
+            scored.append((hit.text, score))
 
-        top = np.argsort(-scores)[:k]
-        return [(self.docs[i], float(scores[i])) for i in top]
+        scored.sort(key=lambda x: -x[1])
+        return scored[:k]
 
     def retrieve(self, query: str, k: int = 3) -> list[tuple[str, float]]:
         return self._search(self.embed_query(query), k)

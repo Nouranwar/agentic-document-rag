@@ -7,7 +7,6 @@ load_dotenv()
 
 # We need this to ensure imports work from the root directory
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from src.database.connection import Database
 from src.database.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 from src.database.vectordb.VectorDBEnums import VectorDBEnums
@@ -16,7 +15,8 @@ from src.ingestion.loaders.factory import LoaderFactory
 from src.ingestion.cleaner import TextCleaner
 from src.ingestion.chunker import FixedSizeChunker
 from src.llm.llm_factory import LLMFactory
-from src.config import settings
+from configdb import settings
+from ..src.configdb import settings
 
 class VectorDBConfig:
     VECTOR_DB_DISTANCE_METHOD = "cosine"
@@ -65,7 +65,7 @@ def main(file_path):
 
     print("\n3. Connecting to VectorDB and inserting...")
     # Use the DB URL from settings (or fallback to your local one)
-    db_url = settings.database_url or "postgresql://postgres:postgres@localhost:5434/rag_db"
+    db_url ="postgresql://postgres:postgres@localhost:5434/rag_db"
     db = Database(dsn=db_url)
     
     with db:

@@ -1,6 +1,6 @@
 import sys
-
-from src.config import settings
+from ..src.configdb import settings
+from configdb import settings
 from src.database.connection import Database
 from src.database.migrate import apply_migrations
 
