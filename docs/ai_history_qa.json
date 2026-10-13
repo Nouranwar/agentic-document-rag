@@ -1,0 +1,256 @@
+{
+  "source": "History of Artificial Intelligence: Origin, Evolution, Global Power, Risks and the Future (Dr. Lucky Ogoo)",
+  "total_questions": 50,
+  "qa_pairs": [
+    {
+      "id": 1,
+      "question": "What is artificial intelligence (AI)?",
+      "answer": "AI is a branch of computer science concerned with developing systems capable of performing tasks that typically require human intelligence, including perception, reasoning, learning, and decision-making."
+    },
+    {
+      "id": 2,
+      "question": "How do AI systems differ from traditional computer programs?",
+      "answer": "Traditional programs operate strictly according to predefined instructions, whereas AI systems can adapt their behaviour through data-driven learning processes. This capacity for self-improvement is the basis of modern machine learning."
+    },
+    {
+      "id": 3,
+      "question": "What is deep learning?",
+      "answer": "Deep learning uses multi-layer neural networks to model complex relationships in data. It has driven breakthroughs in speech recognition, computer vision, and generative AI systems."
+    },
+    {
+      "id": 4,
+      "question": "What are large language models (LLMs)?",
+      "answer": "LLMs are transformer-based models trained on massive datasets to understand and generate human language. They can perform tasks such as writing, coding, translation, and summarisation."
+    },
+    {
+      "id": 5,
+      "question": "Which mythological figure is cited as one of the earliest conceptualisations of an artificial autonomous agent?",
+      "answer": "Talos, the bronze automaton from Greek mythology created to protect the island of Crete."
+    },
+    {
+      "id": 6,
+      "question": "What contributions did Al-Jazari make that relate to early AI thinking?",
+      "answer": "During the Islamic Golden Age, Al-Jazari designed sophisticated mechanical systems including water clocks, programmable musical instruments, and automata controlled by hydraulic and mechanical feedback mechanisms, demonstrating early algorithmic thinking embedded in machines."
+    },
+    {
+      "id": 7,
+      "question": "What did Leibniz propose about reasoning?",
+      "answer": "Leibniz proposed that reasoning could be reduced to symbolic manipulation, suggesting disputes could be resolved through calculation rather than argument. His development of binary arithmetic also provided a foundation for digital computation."
+    },
+    {
+      "id": 8,
+      "question": "Why is George Boole important to the history of AI?",
+      "answer": "In the nineteenth century Boole formalised logical reasoning through Boolean algebra, expressing logic mathematically using binary states. This became fundamental to the architecture of digital computers and, by extension, AI systems."
+    },
+    {
+      "id": 9,
+      "question": "What was Charles Babbage's Analytical Engine?",
+      "answer": "It was a design for a machine intended to perform general-purpose computation using programmable instructions, memory storage, and conditional branching. It was never fully constructed due to technological constraints, but showed that symbolic instruction processing could be mechanised."
+    },
+    {
+      "id": 10,
+      "question": "What insight did Ada Lovelace contribute?",
+      "answer": "Ada Lovelace proposed that machines could manipulate symbols beyond numbers, including music and language, and could generate outputs not explicitly pre-defined by human operators. This is regarded as one of the earliest conceptual foundations of AI."
+    },
+    {
+      "id": 11,
+      "question": "What did Alan Turing's 1936 paper introduce?",
+      "answer": "It introduced the concept of a universal computing machine capable of performing any computable function through symbolic manipulation, establishing that computation could be formalised mathematically."
+    },
+    {
+      "id": 12,
+      "question": "What is the Turing Test and where was it introduced?",
+      "answer": "The Turing Test is an operational criterion for machine intelligence introduced in Turing's 1950 paper 'Computing Machinery and Intelligence', which posed the question of whether machines can think. It shifted AI from philosophical speculation toward empirical scientific inquiry."
+    },
+    {
+      "id": 13,
+      "question": "What event is widely recognised as the official founding of AI as a field?",
+      "answer": "The Dartmouth Summer Research Project on Artificial Intelligence in 1956. The proposal was authored by McCarthy, Minsky, Rochester, and Shannon."
+    },
+    {
+      "id": 14,
+      "question": "What key assumptions did the Dartmouth Conference establish?",
+      "answer": "That intelligence is computational in nature, that human cognition can be formalised through symbolic systems, and that machines can simulate reasoning processes."
+    },
+    {
+      "id": 15,
+      "question": "Who coined the term 'Artificial Intelligence' and what language did they develop?",
+      "answer": "John McCarthy coined the term 'Artificial Intelligence' and developed LISP, a programming language that became central to symbolic AI research."
+    },
+    {
+      "id": 16,
+      "question": "What was Claude Shannon's contribution to AI?",
+      "answer": "Shannon's information theory provided a mathematical model for communication and computation, enabling the digital representation of information essential for AI systems."
+    },
+    {
+      "id": 17,
+      "question": "What is symbolic AI (GOFAI)?",
+      "answer": "Symbolic AI, or Good Old-Fashioned AI, relied on explicit rule-based systems rather than statistical learning. Knowledge was encoded as symbolic structures manipulated through logical rules. It was effective in constrained environments but struggled to scale due to brittleness and lack of adaptability."
+    },
+    {
+      "id": 18,
+      "question": "What was Logic Theorist?",
+      "answer": "Developed by Newell and Simon in 1956, Logic Theorist was the first AI program capable of proving mathematical theorems, demonstrating machine-based reasoning."
+    },
+    {
+      "id": 19,
+      "question": "What was the General Problem Solver (GPS)?",
+      "answer": "GPS attempted to generalise human problem-solving strategies using heuristic search methods, introducing foundational concepts in AI planning."
+    },
+    {
+      "id": 20,
+      "question": "What was ELIZA and why was it significant?",
+      "answer": "ELIZA, created by Weizenbaum in 1966, simulated human conversation through pattern matching. Despite lacking understanding, users attributed emotional intelligence to it, demonstrating early anthropomorphism in human-computer interaction."
+    },
+    {
+      "id": 21,
+      "question": "What did Winograd's SHRDLU demonstrate?",
+      "answer": "SHRDLU demonstrated natural language understanding within a constrained virtual environment, showing early progress in symbolic language processing."
+    },
+    {
+      "id": 22,
+      "question": "How did government and military interests influence early AI research?",
+      "answer": "During the Cold War, agencies such as DARPA provided substantial funding for AI due to its potential military applications, including machine translation, surveillance systems, and automated decision-making. This linked academic research with strategic geopolitical interests."
+    },
+    {
+      "id": 23,
+      "question": "What were the main limitations of early symbolic AI systems?",
+      "answer": "They could not generalise beyond predefined rules, handled ambiguous natural language weakly, lacked learning from real-world data, and performed poorly in perception and sensory tasks."
+    },
+    {
+      "id": 24,
+      "question": "What are the 'AI Winters'?",
+      "answer": "The term describes sustained reductions in funding, institutional confidence, and research output in AI between the early 1970s and early 1990s, following the excessive optimism of the 1950s and 1960s."
+    },
+    {
+      "id": 25,
+      "question": "What structural causes contributed to the AI Winters?",
+      "answer": "Limited computational capacity, scarcity of digital data in the pre-internet era, the limitations and brittleness of symbolic rule-based systems, and the overestimation of technological progress by funders and governments."
+    },
+    {
+      "id": 26,
+      "question": "When was the First AI Winter and what triggered it?",
+      "answer": "The First AI Winter ran from 1974 to 1980. It followed critical assessments of machine translation, notably the ALPAC report (1966), which found machine translation far less effective than expected and led to reduced US government funding. Agencies in the US and UK subsequently cut AI investment."
+    },
+    {
+      "id": 27,
+      "question": "What caused the Second AI Winter?",
+      "answer": "The Second AI Winter (1987-1993) followed the collapse of commercial enthusiasm for expert systems such as MYCIN and XCON, which proved expensive to maintain, difficult to scale, and dependent on manual knowledge engineering. Investment declined sharply, leading to layoffs and withdrawal from the field."
+    },
+    {
+      "id": 28,
+      "question": "Were the AI Winters periods of complete intellectual stagnation?",
+      "answer": "No. They were phases of methodological reassessment. Research continued in academia on probabilistic reasoning, statistics, and computational learning theory, facilitating a shift from rigid symbolic systems to flexible data-driven approaches that laid the groundwork for modern machine learning."
+    },
+    {
+      "id": 29,
+      "question": "What shift characterised the rise of machine learning in the 1990s-2010?",
+      "answer": "A transition from symbolic AI to statistical, data-driven machine learning. Intelligence was no longer viewed as rule execution but as statistical pattern recognition, with systems learning patterns from data instead of relying on manually encoded rules."
+    },
+    {
+      "id": 30,
+      "question": "How did Mitchell (1997) define machine learning?",
+      "answer": "A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P (if its performance on T, as measured by P, improves with experience E). This formalisation established machine learning as a rigorous scientific discipline."
+    },
+    {
+      "id": 31,
+      "question": "Why was IBM's Deep Blue significant?",
+      "answer": "In 1997 Deep Blue defeated world chess champion Garry Kasparov, demonstrating that specialised AI could outperform human experts in highly structured domains. It used brute-force search, advanced evaluation functions, and high-performance parallel computing, symbolising the power of narrow AI."
+    },
+    {
+      "id": 32,
+      "question": "What two enabling developments fuelled machine learning during the 1990s-2000s?",
+      "answer": "The expansion of the internet and big data, which gave access to large real-world datasets (web text, e-commerce, social media, multimedia), and the adoption of GPUs for general-purpose computation, which enabled faster training and larger neural networks."
+    },
+    {
+      "id": 33,
+      "question": "What three converging factors drove the deep learning revolution?",
+      "answer": "Advances in deep neural network architectures, the availability of large-scale datasets, and significant improvements in computational hardware, particularly GPU-based parallel processing."
+    },
+    {
+      "id": 34,
+      "question": "Why was AlexNet (2012) a defining moment?",
+      "answer": "AlexNet, by Krizhevsky, Sutskever and Hinton, dramatically improved image classification performance in the ImageNet challenge (ILSVRC), cutting error rates by a significant margin. It showed that deep CNNs learn hierarchical features, that large labelled datasets help, and that GPU acceleration makes training feasible, catalysing the modern deep learning era."
+    },
+    {
+      "id": 35,
+      "question": "What was the significance of the transformer architecture introduced in 2017?",
+      "answer": "The transformer (Vaswani et al., 2017) enabled parallel processing of sequential data and significantly improved language model performance. It directly laid the foundation for later large language models in the 2020s."
+    },
+    {
+      "id": 36,
+      "question": "What did DeepMind's AlphaGo achieve, and what was AlphaFold?",
+      "answer": "AlphaGo defeated world champion Lee Sedol in 2016, demonstrating the power of deep reinforcement learning in complex decision-making. AlphaFold, also from DeepMind, achieved breakthrough performance in protein structure prediction (Jumper et al., 2021)."
+    },
+    {
+      "id": 37,
+      "question": "Which autonomous vehicle companies and voice assistants are cited as consumer applications of the deep learning era?",
+      "answer": "Autonomous vehicles: Tesla, Waymo (Alphabet), and Uber Advanced Technologies Group. Voice assistants: Apple Siri, Amazon Alexa, and Google Assistant."
+    },
+    {
+      "id": 38,
+      "question": "What is generative AI?",
+      "answer": "Generative AI refers to machine learning systems designed to produce new data that statistically resembles their training distribution, such as text, images, audio, video, and code. Unlike discriminative models, which classify or predict outcomes, generative models synthesise novel outputs, typically using transformers, VAEs, and GANs."
+    },
+    {
+      "id": 39,
+      "question": "Which LLM families does the document list as prominent?",
+      "answer": "The GPT series (OpenAI), Claude (Anthropic), Gemini (Google DeepMind), and LLaMA (Meta)."
+    },
+    {
+      "id": 40,
+      "question": "Why was the release of ChatGPT in 2022 a milestone?",
+      "answer": "Built on instruction-tuned transformer architectures, ChatGPT demonstrated the practical usability of LLMs in a consumer-facing interface, lowering the barrier to advanced AI. It became one of the fastest-adopted digital technologies in history and triggered rapid competition and investment in generative AI."
+    },
+    {
+      "id": 41,
+      "question": "What are the key AI image generation tools and concerns around synthetic media?",
+      "answer": "Tools include DALL-E, Stable Diffusion, Midjourney, and Runway ML (video), built on diffusion models and GANs. Concerns include authenticity, misinformation, copyright infringement, and synthetic media proliferation, sometimes described as making it hard to distinguish real from artificial content."
+    },
+    {
+      "id": 42,
+      "question": "How has AI changed software engineering, and what risks are noted?",
+      "answer": "Systems like GitHub Copilot (OpenAI Codex), AlphaCode, StarCoder and Code LLaMA assist developers in writing, debugging, and optimising code, improving productivity and shifting engineers toward supervisory and architect roles. Risks include security vulnerabilities, code reliability issues, and over-dependence on automated systems."
+    },
+    {
+      "id": 43,
+      "question": "Which companies are named as major players in humanoid robotics?",
+      "answer": "Boston Dynamics (Atlas and Spot), Tesla (Optimus), Figure AI, and Agility Robotics (Digit)."
+    },
+    {
+      "id": 44,
+      "question": "What is embodied cognition and how did Rodney Brooks influence robotics?",
+      "answer": "Embodied cognition holds that intelligence cannot be fully separated from physical interaction with the environment. Brooks' behaviour-based robotics challenged symbolic AI by showing intelligent behaviour can emerge from simple layered control systems without explicit symbolic reasoning."
+    },
+    {
+      "id": 45,
+      "question": "What technologies underpin autonomous AI drones?",
+      "answer": "Computer vision (CNNs) for detection and tracking, SLAM for autonomous navigation and mapping, reinforcement learning for flight control, and sensor fusion combining cameras, lidar, radar, and inertial sensors."
+    },
+    {
+      "id": 46,
+      "question": "What are lethal autonomous weapons systems (LAWS) and what concerns do they raise?",
+      "answer": "LAWS are weapons capable of selecting and engaging targets with minimal human intervention. Concerns include loss of meaningful human control, unintended escalation, accountability gaps in international humanitarian law, and acceleration of a global AI arms race."
+    },
+    {
+      "id": 47,
+      "question": "Which countries lead global AI according to the document, and what are their strengths?",
+      "answer": "The United States leads in frontier model development, AI chip design, cloud infrastructure, and venture capital. China is second, with state-driven policy (Next Generation AI Development Plan), massive data, and strength in surveillance and applied AI. The EU prioritises regulation and ethics, including the EU AI Act. Other rising contributors include the UK, Israel, India, and Gulf states (UAE, Saudi Arabia)."
+    },
+    {
+      "id": 48,
+      "question": "Which companies does the document identify as the most powerful AI companies in 2026 and what are their core strengths?",
+      "answer": "OpenAI (LLMs, generative AI), Google DeepMind (AGI research, science AI), Anthropic (safety-focused frontier models), NVIDIA (AI chips and compute), Microsoft (enterprise AI integration), Meta (open-source AI), Amazon (cloud AI infrastructure), Tesla (robotics and autonomous driving), and xAI (frontier AI systems)."
+    },
+    {
+      "id": 49,
+      "question": "What are the main threats and risks of AI identified in the document?",
+      "answer": "Job displacement and economic disruption (including white-collar automation), deepfakes and misinformation, cybersecurity threats, autonomous weapons and military risks, concentration of power, the alignment problem, and AGI/superintelligence risks such as recursive self-improvement and loss of human control."
+    },
+    {
+      "id": 50,
+      "question": "What future developments does the document expect beyond 2026, and what does it call the central challenge of the century?",
+      "answer": "Expected developments include autonomous AI agents acting as digital workers, humanoid robots in warehouses, homes, and factories, AI-driven scientific discovery, brain-computer interfaces, and the pursuit of AGI. The central challenge is ensuring increasingly capable AI systems remain controllable, safe, and aligned with human values, through governance and international cooperation."
+    }
+  ]
+}

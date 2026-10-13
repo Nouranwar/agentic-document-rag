@@ -11,8 +11,8 @@ from src.ingestion.loaders.factory import LoaderFactory
 from src.ingestion.cleaner import TextCleaner
 from src.ingestion.chunker import FixedSizeChunker
 from src.llm.llm_factory import LLMFactory
-from configdb import settings
-from ..src.configdb import settings
+# from ..src.configdb import settings
+# from ..src.configdb import settings
 
 DOCS_FOLDER = "docs"
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
@@ -32,14 +32,11 @@ def embed_chunks(llm, chunks):
             ids.append(chunk.id)
     return texts, vectors, ids
 
-<<<<<<< HEAD
-    print("\n3. Connecting to VectorDB and inserting...")
-    # Use the DB URL from settings (or fallback to your local one)
-    db_url ="postgresql://postgres:postgres@localhost:5434/rag_db"
-    db = Database(dsn=db_url)
-    
-=======
 
+    # print("\n3. Connecting to VectorDB and inserting...")
+    # # Use the DB URL from settings (or fallback to your local one)
+    # db_url ="postgresql://postgres:postgres@localhost:5434/rag_db"
+    # db = Database(dsn=db_url)
 def main():
     load_dotenv()
 
@@ -48,7 +45,6 @@ def main():
     pipeline = DocumentPipeline(LoaderFactory(), TextCleaner(), FixedSizeChunker(500, 50))
 
     db = Database(dsn= DEFAULT_DB_URL)
->>>>>>> origin/yossuf
     with db:
         factory = VectorDBProviderFactory(embedding_size=EMBEDDING_SIZE, db_client=db)
         provider = factory.create()

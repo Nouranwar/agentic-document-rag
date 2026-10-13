@@ -1,6 +1,4 @@
 import uuid
-
-from typing import Any
 import numpy as np
 
 from ..database.vectordb.VectorDBInterface import VectorDBInterface
@@ -9,13 +7,12 @@ from ..logs.logs import logger
 from .feedback import FeedbackStore, chunk_key
 
 SYSTEM_PROMPT = (
-    "You are an Agriculture assistant. Answer using only the provided context. "
+    "You are a History of Artificial Intelligence assistant. Answer using only the provided context. "
     "If the answer isn't there, say so."
 )
 
 
 class RAGPipeline:
-<<<<<<< HEAD
     """Embed the question, retrieve already-stored chunks from the vector DB,
     answer with the provider's LLM, and improve over time from user feedback.
 
@@ -23,38 +20,24 @@ class RAGPipeline:
     in the database. Only the query is embedded, and it must be embedded with the
     same model that produced the stored vectors.
     """
-=======
-    """Retrieve with pgvector or in-memory vectors, answer with the provider's LLM,
-    and improve over time from user feedback."""
->>>>>>> origin/yossuf
 
     def __init__(
         self,
         llm: BaseLLMProvider,
-<<<<<<< HEAD
-        vector_db_provider,
-=======
-        vector_db: VectorDBInterface,
->>>>>>> origin/yossuf
+        vector_db_provider: VectorDBInterface,
         collection_name: str = "documents_collection",
         feedback_store: FeedbackStore | None = None,
         feedback_weight: float = 0.05,  # how strongly feedback moves the ranking
         candidate_factor: int = 3,      # over-fetch so feedback can reorder candidates
+        system_prompt: str = SYSTEM_PROMPT,
     ):
         self.llm = llm
-<<<<<<< HEAD
-        self.db = vector_db_provider
+        self.vector_db = vector_db_provider
         self.collection_name = collection_name
-=======
-        self.vector_db = vector_db
-        self.collection_name = collection_name
-        self.docs: list[str] = []
-        self.keys: list[str] = []
-        self.doc_vecs: np.ndarray | None = None
->>>>>>> origin/yossuf
         self.feedback_store = feedback_store or FeedbackStore()
         self.feedback_weight = feedback_weight
         self.candidate_factor = candidate_factor
+        self.system_prompt = system_prompt
         self._interactions: dict[str, dict] = {}
 
     def embed_query(self, query: str) -> np.ndarray:
@@ -64,12 +47,16 @@ class RAGPipeline:
         return np.array(resp.embedding)
 
     # ---------- retrieval ----------
-    def _fetch(self, q: np.ndarray, limit: int) -> list:
-        hits = self.db.search_by_vector(
+    def _fetch(self, q: np.ndarray, limit: int, filters: dict | None = None) -> list:
+        kwargs = dict(
             collection_name=self.collection_name,
             vector=q.tolist(),
             limit=limit,
         )
+        if filters:  # only passed when used, so providers without filter support still work
+            kwargs["filters"] = filters
+
+        hits = self.vector_db.search_by_vector(**kwargs)
         if not isinstance(hits, (list, tuple)):
             raise RuntimeError(
                 f"search_by_vector returned {hits!r} for collection "
@@ -80,11 +67,11 @@ class RAGPipeline:
             )
         return list(hits)
 
-    def _search(self, q: np.ndarray, k: int) -> list[tuple[str, float]]:
-        hits = self._fetch(q, k * self.candidate_factor)
+    def _rank(self, q: np.ndarray, k: int, filters: dict | None = None) -> list[tuple]:
+        """Return the top-k (hit, score) pairs after feedback re-ranking."""
+        hits = self._fetch(q, k * self.candidate_factor, filters)
 
-        # learn from feedback: boost chunks that satisfied similar questions,
-        # push down chunks that led to unsatisfied answers
+        # boost chunks that satisfied similar questions, push down the ones that didn't
         adjustments = self.feedback_store.adjustments(q)
         scored = []
         for hit in hits:
@@ -92,33 +79,32 @@ class RAGPipeline:
             adj = adjustments.get(chunk_key(hit.text)) if adjustments else None
             if adj is not None:
                 score += self.feedback_weight * float(np.clip(adj, -1, 1))
-            scored.append((hit.text, score))
+            scored.append((hit, score))
 
         scored.sort(key=lambda x: -x[1])
         return scored[:k]
 
-    def semantic_search(self, query: str) :
+    def retrieve(self, query: str, k: int = 3, filters: dict | None = None) -> list[tuple[str, float]]:
+        ranked = self._rank(self.embed_query(query), k, filters)
+        return [(hit.text, score) for hit, score in ranked]
 
-        query_vec = self.embed_query(query)
-        
-        retrieved_docs = self.vector_db.search_by_vector(
-            collection_name=self.collection_name,
-            vector=query_vec.tolist(),
-            limit=3,
-        )
-        
-        return [doc.text for doc in retrieved_docs]
-
-    def retrieve(self, query: str, k: int = 3) -> list[tuple[str, float]]:
-        return self._search(self.embed_query(query), k)
+    def semantic_search(self, query: str, k: int = 3, filters: dict | None = None) -> list[str]:
+        """Kept for compatibility: just the chunk texts."""
+        return [text for text, _ in self.retrieve(query, k, filters)]
 
     # ---------- answering ----------
-    def ask(self, question: str, k: int = 3, rejected: dict | None = None) -> dict:
-        # 1. get the chunk texts from the database
-        chunks = self.semantic_search(question)
+    def ask(self, question: str, k: int = 3, filters: dict | None = None,
+            rejected: dict | None = None) -> dict:
+        # 1. retrieve from the DB with feedback re-ranking
+        ranked = self._rank(self.embed_query(question), k, filters)
 
-        # 2. build the prompt
-        context = "\n\n".join(f"[{i + 1}] {doc}" for i, doc in enumerate(chunks))
+        # 2. build the prompt, labelling each chunk with its source when available
+        parts = []
+        for i, (hit, _) in enumerate(ranked, 1):
+            source = getattr(hit, "file_name", None)
+            label = f"[{i}] ({source})" if source else f"[{i}]"
+            parts.append(f"{label} {hit.text}")
+        context = "\n\n".join(parts)
         prompt = f"Context:\n{context}\n\nQuestion: {question}"
 
         if rejected:  # retry after a negative rating
@@ -128,7 +114,7 @@ class RAGPipeline:
             prompt += "Write an improved, more complete answer using only the context above."
 
         # 3. ask the LLM
-        resp = self.llm.generate_safe(prompt, system_prompt=SYSTEM_PROMPT)
+        resp = self.llm.generate_safe(prompt, system_prompt=self.system_prompt)
         if resp is None:
             logger.error("LLM generation failed")
         answer = resp.content if resp else None
@@ -138,13 +124,14 @@ class RAGPipeline:
         self._interactions[interaction_id] = {
             "question": question,
             "answer": answer,
-            "chunk_keys": [chunk_key(doc) for doc in chunks],
+            "chunk_keys": [chunk_key(hit.text) for hit, _ in ranked],
             "k": k,
+            "filters": filters,
         }
         return {
             "interaction_id": interaction_id,
             "question": question,
-            "retrieved": chunks,
+            "retrieved": [(hit.text, score) for hit, score in ranked],  # (text, score), as the test expects
             "answer": answer,
         }
 
@@ -167,5 +154,6 @@ class RAGPipeline:
         return self.ask(
             i["question"],
             k=i["k"] + extra_k,
+            filters=i.get("filters"),
             rejected={"answer": i["answer"], "comment": comment},
         )
