@@ -1,7 +1,9 @@
 import uuid
 
+from typing import Any
 import numpy as np
 
+from ..database.vectordb.VectorDBInterface import VectorDBInterface
 from ..llm.BaseLLM import BaseLLMProvider
 from ..logs.logs import logger
 from .feedback import FeedbackStore, chunk_key
@@ -13,6 +15,7 @@ SYSTEM_PROMPT = (
 
 
 class RAGPipeline:
+<<<<<<< HEAD
     """Embed the question, retrieve already-stored chunks from the vector DB,
     answer with the provider's LLM, and improve over time from user feedback.
 
@@ -20,19 +23,35 @@ class RAGPipeline:
     in the database. Only the query is embedded, and it must be embedded with the
     same model that produced the stored vectors.
     """
+=======
+    """Retrieve with pgvector or in-memory vectors, answer with the provider's LLM,
+    and improve over time from user feedback."""
+>>>>>>> origin/yossuf
 
     def __init__(
         self,
         llm: BaseLLMProvider,
+<<<<<<< HEAD
         vector_db_provider,
+=======
+        vector_db: VectorDBInterface,
+>>>>>>> origin/yossuf
         collection_name: str = "documents_collection",
         feedback_store: FeedbackStore | None = None,
         feedback_weight: float = 0.05,  # how strongly feedback moves the ranking
         candidate_factor: int = 3,      # over-fetch so feedback can reorder candidates
     ):
         self.llm = llm
+<<<<<<< HEAD
         self.db = vector_db_provider
         self.collection_name = collection_name
+=======
+        self.vector_db = vector_db
+        self.collection_name = collection_name
+        self.docs: list[str] = []
+        self.keys: list[str] = []
+        self.doc_vecs: np.ndarray | None = None
+>>>>>>> origin/yossuf
         self.feedback_store = feedback_store or FeedbackStore()
         self.feedback_weight = feedback_weight
         self.candidate_factor = candidate_factor
@@ -78,14 +97,28 @@ class RAGPipeline:
         scored.sort(key=lambda x: -x[1])
         return scored[:k]
 
+    def semantic_search(self, query: str) :
+
+        query_vec = self.embed_query(query)
+        
+        retrieved_docs = self.vector_db.search_by_vector(
+            collection_name=self.collection_name,
+            vector=query_vec.tolist(),
+            limit=3,
+        )
+        
+        return [doc.text for doc in retrieved_docs]
+
     def retrieve(self, query: str, k: int = 3) -> list[tuple[str, float]]:
         return self._search(self.embed_query(query), k)
 
     # ---------- answering ----------
     def ask(self, question: str, k: int = 3, rejected: dict | None = None) -> dict:
-        q = self.embed_query(question)
-        hits = self._search(q, k)
-        context = "\n\n".join(f"[{i + 1}] {doc}" for i, (doc, _) in enumerate(hits))
+        # 1. get the chunk texts from the database
+        chunks = self.semantic_search(question)
+
+        # 2. build the prompt
+        context = "\n\n".join(f"[{i + 1}] {doc}" for i, doc in enumerate(chunks))
         prompt = f"Context:\n{context}\n\nQuestion: {question}"
 
         if rejected:  # retry after a negative rating
@@ -94,23 +127,24 @@ class RAGPipeline:
                 prompt += f"User comment: {rejected['comment']}\n"
             prompt += "Write an improved, more complete answer using only the context above."
 
+        # 3. ask the LLM
         resp = self.llm.generate_safe(prompt, system_prompt=SYSTEM_PROMPT)
         if resp is None:
             logger.error("LLM generation failed")
         answer = resp.content if resp else None
 
+        # 4. remember this interaction so the user can rate it later
         interaction_id = uuid.uuid4().hex[:8]
         self._interactions[interaction_id] = {
             "question": question,
-            "question_vec": q,
             "answer": answer,
-            "chunk_keys": [chunk_key(doc) for doc, _ in hits],
+            "chunk_keys": [chunk_key(doc) for doc in chunks],
             "k": k,
         }
         return {
             "interaction_id": interaction_id,
             "question": question,
-            "retrieved": hits,
+            "retrieved": chunks,
             "answer": answer,
         }
 
@@ -120,7 +154,7 @@ class RAGPipeline:
         return self.feedback_store.add(
             interaction_id=interaction_id,
             question=i["question"],
-            question_vec=i["question_vec"],
+            question_vec=self.embed_query(i["question"]),
             answer=i["answer"],
             chunk_keys=i["chunk_keys"],
             satisfied=satisfied,

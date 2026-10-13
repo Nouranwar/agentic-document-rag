@@ -24,4 +24,4 @@ class Database:
         return self
 
     def __exit__(self, *exc_info) -> None:
-        self.close()
+        self.close()    

@@ -32,6 +32,12 @@
 2026-10-06 15:05:12,467 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
 2026-10-06 15:05:12,487 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
 2026-10-06 15:05:15,309 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+<<<<<<< HEAD
+2026-10-11 00:04:48,554 - uvicorn - INFO - Creating collection: documents_collection
+2026-10-11 00:19:32,518 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 00:24:43,072 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 00:24:44,136 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+=======
 2026-10-07 13:11:06,786 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.474252 seconds
 2026-10-07 13:11:07,268 - groq._base_client - INFO - Retrying request to /openai/v1/models in 0.883569 seconds
 2026-10-07 13:11:08,155 - root - ERROR - [QwenProvider] Groq is not reachable
@@ -970,6 +976,7 @@ ValueError: Prompt exceeds 500 characters
 2026-10-07 18:29:20,747 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
 2026-10-07 18:29:20,754 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
 2026-10-07 18:29:43,963 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+<<<<<<< HEAD
 2026-10-10 20:39:10,235 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
 2026-10-10 20:39:10,246 - sentence_transformers.base.model - INFO - No device provided, using cpu
 2026-10-10 20:39:11,145 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
@@ -1208,3 +1215,44 @@ ValueError: Prompt exceeds 500 characters
 2026-10-10 21:12:44,984 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
 2026-10-10 21:12:44,991 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
 2026-10-10 21:12:46,736 - uvicorn - ERROR - Can not search for records in a non-existed collection: documents_collection
+=======
+>>>>>>> d823691ee414458754874c5aa7ba073b2655fbd0
+2026-10-11 02:03:26,249 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:03:33,677 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:03:34,433 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:06:30,946 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:06:39,007 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:06:39,466 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:06:40,554 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 02:46:58,640 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:47:06,433 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:47:06,960 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:51:16,347 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:51:24,373 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:51:25,210 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:51:26,590 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 02:52:27,126 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:52:35,183 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:52:35,705 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:52:36,869 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 02:59:28,755 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 02:59:36,561 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 02:59:37,088 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 02:59:38,788 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 12:00:24,621 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 12:00:30,350 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-11 12:00:30,356 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 12:06:24,740 - uvicorn - INFO - Deleting collection: documents_collection
+2026-10-11 12:06:24,780 - uvicorn - INFO - Creating collection: documents_collection
+2026-10-11 12:06:25,976 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 12:06:31,096 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-11 12:06:31,100 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 12:24:13,299 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 12:24:18,592 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-11 12:24:18,596 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 12:24:19,745 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-11 13:22:32,834 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-11 13:22:46,886 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-11 13:22:47,826 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-11 13:22:50,939 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+>>>>>>> origin/yossuf

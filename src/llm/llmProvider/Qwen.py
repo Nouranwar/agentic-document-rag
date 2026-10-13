@@ -18,8 +18,8 @@ class QwenProvider(BaseLLMProvider):
         **kwargs,):
         super().__init__(
             embed_model_name=embed_model_name,
-            model_name=os.getenv("GROQ_MODEL"),
-            api_key=os.getenv("GROQ_API_KEY"),
+            model_name=model_name or os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
+            api_key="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" or os.getenv("GROQ_API_KEY"),
             timeout=timeout,
             **kwargs,)
         if not self.api_key:

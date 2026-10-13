@@ -17,8 +17,12 @@ class VectorDBInterface(ABC):
 
     @abstractmethod
     def insert_many(self, collection_name: str, texts: list, 
-                          vectors: list, metadata: list = None, 
+                          vectors: list, file_names: list = None, 
                           record_ids: list = None, batch_size: int = 50):
+        pass
+
+    @abstractmethod
+    def delete_by_file_name(self, collection_name: str, file_name: str) -> int:
         pass
 
     @abstractmethod
