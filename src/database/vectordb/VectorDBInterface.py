@@ -16,8 +16,8 @@ class VectorDBInterface(ABC):
         pass
 
     @abstractmethod
-    def insert_many(self, collection_name: str, texts: list, 
-                          vectors: list, file_names: list = None, 
+    def insert_many(self, collection_name: str, texts: list = None, 
+                          vectors: list = None, file_names: list = None, 
                           record_ids: list = None, batch_size: int = 50):
         pass
 

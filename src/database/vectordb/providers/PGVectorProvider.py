@@ -45,11 +45,9 @@ class PGVectorProvider(VectorDBInterface):
                 with conn.cursor() as cur:
                     cur.execute(
                         f'CREATE TABLE {collection_name} ('
-                            f'{PgVectorTableSchemeEnums.ID.value} bigserial PRIMARY KEY,'
-                            f'{PgVectorTableSchemeEnums.TEXT.value} text, '
-                            f'{PgVectorTableSchemeEnums.VECTOR.value} vector({embedding_size}), '
-                            f'{PgVectorTableSchemeEnums.FILE_NAME.value} varchar(512), '
-                            f'{PgVectorTableSchemeEnums.CHUNK_ID.value} varchar(255)'
+                            f'{PgVectorTableSchemeEnums.ID.value} bigserial PRIMARY KEY, '
+                            f'{PgVectorTableSchemeEnums.CHUNK_ID.value} UUID NOT NULL REFERENCES document_chunks(id) ON DELETE CASCADE, '
+                            f'{PgVectorTableSchemeEnums.VECTOR.value} vector({embedding_size})'
                         ')'
                     )
                 conn.commit()
@@ -57,35 +55,8 @@ class PGVectorProvider(VectorDBInterface):
 
         return False
 
-    def insert_one(self, collection_name: str, text: str, vector: list,
-                            metadata: dict = None, 
-                            record_id: str = None):
-            
-            if not self.is_collection_existed(collection_name):
-                self.logger.error(f"Can not insert new record to non-existed collection: {collection_name}")
-                return False
-            
-            try:
-                _ = self.client.upload_records(
-                    collection_name=collection_name,
-                    records=[
-                        models.Record(
-                            id=[record_id],
-                            vector=vector,
-                            payload={
-                                "text": text, "metadata": metadata
-                            }
-                        )
-                    ]
-                )
-            except Exception as e:
-                self.logger.error(f"Error while inserting batch: {e}")
-                return False
-
-            return True
-
-    def insert_many(self, collection_name: str, texts: list,
-                         vectors: list, file_names: list = None,
+    def insert_many(self, collection_name: str, texts: list = None,
+                         vectors: list = None, file_names: list = None,
                          record_ids: list = None, batch_size: int = 50):
         
         if not self.is_collection_existed(collection_name=collection_name):
@@ -96,29 +67,22 @@ class PGVectorProvider(VectorDBInterface):
             self.logger.error(f"Invalid data items for collection: {collection_name}")
             return False
         
-        if not file_names or len(file_names) == 0:
-            file_names = [None] * len(texts)
-        
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
-                for i in range(0, len(texts), batch_size):
-                    batch_texts = texts[i:i+batch_size]
+                for i in range(0, len(vectors), batch_size):
                     batch_vectors = vectors[i:i + batch_size]
-                    batch_file_names = file_names[i:i + batch_size]
                     batch_record_ids = record_ids[i:i + batch_size]
 
-                    for _text, _vector, _file_name, _record_id in zip(batch_texts, batch_vectors, batch_file_names, batch_record_ids):
+                    for _vector, _record_id in zip(batch_vectors, batch_record_ids):
                         # Cast list to string format recognized by pgvector '[1.0, 2.0, ...]'
                         vec_str = "[" + ",".join([str(v) for v in _vector]) + "]"
                         
                         cur.execute(f'''
                             INSERT INTO {collection_name} 
-                            ({PgVectorTableSchemeEnums.TEXT.value}, 
-                             {PgVectorTableSchemeEnums.VECTOR.value}, 
-                             {PgVectorTableSchemeEnums.FILE_NAME.value}, 
-                             {PgVectorTableSchemeEnums.CHUNK_ID.value}) 
-                            VALUES (%s, %s, %s, %s)
-                        ''', (_text, vec_str, _file_name, _record_id))
+                            ({PgVectorTableSchemeEnums.CHUNK_ID.value}, 
+                             {PgVectorTableSchemeEnums.VECTOR.value}) 
+                            VALUES (%s, %s)
+                        ''', (_record_id, vec_str))
             conn.commit()
 
         return True
@@ -131,11 +95,13 @@ class PGVectorProvider(VectorDBInterface):
 
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
-                cur.execute(
-                    f'DELETE FROM {collection_name} '
-                    f'WHERE {PgVectorTableSchemeEnums.FILE_NAME.value} = %s',
-                    (file_name,)
-                )
+                cur.execute(f'''
+                    DELETE FROM {collection_name} v
+                    USING document_chunks c, documents d
+                    WHERE v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = c.id
+                      AND c.document_id = d.id
+                      AND d.filename = %s
+                ''', (file_name,))
                 deleted = cur.rowcount
             conn.commit()
 
@@ -152,9 +118,12 @@ class PGVectorProvider(VectorDBInterface):
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
                 cur.execute(f'''
-                    SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, 
-                           1 - ({PgVectorTableSchemeEnums.VECTOR.value} <=> %s::vector) as score
-                    FROM {collection_name}
+                    SELECT c.content as text, 
+                           1 - (v.{PgVectorTableSchemeEnums.VECTOR.value} <=> %s::vector) as score
+                    FROM {collection_name} v
+                    JOIN document_chunks c ON v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = c.id
+                    JOIN documents d ON c.document_id = d.id
+                    WHERE d.deleted_at IS NULL
                     ORDER BY score DESC 
                     LIMIT %s
                 ''', (vec_str, limit))
@@ -168,4 +137,3 @@ class PGVectorProvider(VectorDBInterface):
                     )
                     for record in records
                 ]
-

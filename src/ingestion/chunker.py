@@ -35,12 +35,8 @@ class FixedSizeChunker(BaseChunker):
                         document_id=document.id,
                         content=content,
                         chunk_index=index,
-                        metadata={
-                            "filename": document.filename,
-                            "file_type": document.file_type,
-                            "start_char": start,
-                            "end_char": end,
-                        },
+                        start_char=start,
+                        end_char=end,
                     )
                 )
                 index += 1

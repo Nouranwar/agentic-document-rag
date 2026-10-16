@@ -2063,3 +2063,8 @@ groq.APIConnectionError: Connection error.
 2026-10-14 10:58:24,208 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
 2026-10-14 10:58:24,444 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
 2026-10-14 10:58:24,455 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-16 15:19:11,923 - uvicorn - INFO - Deleting collection: documents_collection
+2026-10-16 15:19:11,962 - uvicorn - INFO - Creating collection: documents_collection
+2026-10-16 15:19:15,976 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-16 15:19:23,894 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2026-10-16 15:19:23,900 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
