@@ -8,3 +8,4 @@ __pycache__/
 data/sample_documents
 src/logs/
 logs/log.log
+test_search.py

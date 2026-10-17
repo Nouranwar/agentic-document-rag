@@ -2,6 +2,7 @@ from ..VectorDBInterface import VectorDBInterface
 from ..VectorDBEnums import PgVectorTableSchemeEnums
 import logging
 from src.models import RetrievedDocument
+from src.retrieval.bm25_retriever import BM25Retriever
 
 class PGVectorProvider(VectorDBInterface):
 
@@ -137,3 +138,53 @@ class PGVectorProvider(VectorDBInterface):
                     )
                     for record in records
                 ]
+
+    def search_by_bm25(self, collection_name: str, query: str, limit: int = 5) :
+        if not self.is_collection_existed(collection_name=collection_name):
+            self.logger.error(f"Can not search in non-existed collection: {collection_name}")
+            return []
+
+        retriever = BM25Retriever(db_client=self.db_client, collection_name=collection_name)
+        return retriever.search(query=query, top_k=limit)
+
+    def hybrid_search(self, collection_name: str, query: str, vector: list, limit: int = 5, alpha: float = 0.5):
+
+        vector_results = self.search_by_vector(collection_name=collection_name, vector=vector, limit=limit * 2)
+        bm25_results = self.search_by_bm25(collection_name=collection_name, query=query, limit=limit * 2)
+
+
+        scores = {}
+
+        for rank, doc in enumerate(vector_results or [], start=1):
+            chunk = doc.text
+            scores[chunk] = scores.get(chunk, 0.0) + alpha * (1.0 / (60 + rank))
+
+        for rank, doc in enumerate(bm25_results or [], start=1):
+            chunk = doc.text
+            scores[chunk] = scores.get(chunk, 0.0) + (1.0 - alpha) * (1.0 / (60 + rank))
+
+
+        sorted_chunks = sorted(
+            scores.items(),
+            key=lambda chunk_score: chunk_score[1],
+            reverse=True,
+        )
+
+
+        results = []
+        for chunk, score in sorted_chunks[:limit]:
+            results.append(
+                RetrievedDocument(
+                    text=chunk,
+                    score=round(float(score), 4)
+                )
+            )
+
+        return results
+
+
+    hyprid_search = hybrid_search
+
+
+
+

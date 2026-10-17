@@ -2068,3 +2068,9 @@ groq.APIConnectionError: Connection error.
 2026-10-16 15:19:15,976 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
 2026-10-16 15:19:23,894 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
 2026-10-16 15:19:23,900 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-17 16:26:12,112 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-17 16:26:20,479 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-17 16:26:21,091 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']
+2026-10-17 16:40:27,727 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: Qwen/Qwen3-Embedding-0.6B
+2026-10-17 16:40:34,742 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda
+2026-10-17 16:40:35,344 - sentence_transformers.SentenceTransformer - INFO - 2 prompts are loaded, with the keys: ['query', 'document']

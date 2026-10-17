@@ -28,3 +28,11 @@ class VectorDBInterface(ABC):
     @abstractmethod
     def search_by_vector(self, collection_name: str, vector: list, limit: int) -> List[RetrievedDocument]:
         pass
+
+    @abstractmethod
+    def search_by_bm25(self, collection_name: str, query: str, limit: int = 5) -> List[RetrievedDocument]:
+        pass
+
+    @abstractmethod
+    def hybrid_search(self, collection_name: str, query: str, vector: list, limit: int = 5, alpha: float = 0.5) -> List[RetrievedDocument]:
+        pass
