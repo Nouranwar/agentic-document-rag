@@ -1,0 +1,254 @@
+{
+  "qa_pairs": [
+    {
+      "id": 1,
+      "question": "How does the document define generative AI, and which types of new data can it produce?",
+      "answer": "Generative AI refers to machine learning systems designed to produce new data that statistically resembles their training distribution. The types of data it can produce include text, images, audio, video, and code."
+    },
+    {
+      "id": 2,
+      "question": "According to the document, what is the difference between discriminative models and generative models?",
+      "answer": "Discriminative models classify or predict outcomes, whereas generative models synthesise novel outputs such as text, images, or audio."
+    },
+    {
+      "id": 3,
+      "question": "Which three neural architectures does the document name as typically used to build generative AI systems, and what do these models learn?",
+      "answer": "The three architectures are transformers, variational autoencoders (VAEs), and generative adversarial networks (GANs). These models learn probabilistic representations of data distributions, which enables them to generate coherent and contextually relevant outputs."
+    },
+    {
+      "id": 4,
+      "question": "According to the document, which architecture replaced recurrent neural networks in language modelling, who introduced it and in which year, and what mechanism allowed it to model long-range dependencies?",
+      "answer": "The transformer architecture, introduced by Vaswani et al. in 2017, replaced recurrent neural networks. It used attention mechanisms capable of modelling long-range dependencies in text."
+    },
+    {
+      "id": 5,
+      "question": "What two improvements did the 2017 transformer architecture bring, and what did it directly lay the foundation for?",
+      "answer": "It enabled parallel processing of sequential data and significantly improved language model performance. It directly laid the foundation for the large language models of the 2020s."
+    },
+    {
+      "id": 6,
+      "question": "How does the document define large language models (LLMs), and what do they learn during training?",
+      "answer": "LLMs are models trained on massive corpora of text data. They learn statistical relationships between words, which enables them to generate fluent and contextually appropriate language. Their transformational architecture is the transformer-based model introduced by Vaswani et al. (2017)."
+    },
+    {
+      "id": 7,
+      "question": "Which four LLM families does the document list as prominent, and which organisation develops each?",
+      "answer": "The GPT series (OpenAI), Claude (Anthropic), Gemini (Google DeepMind), and LLaMA (Meta)."
+    },
+    {
+      "id": 8,
+      "question": "According to the document, which five tasks can LLMs perform, and what are emergent capabilities?",
+      "answer": "LLMs can perform summarisation, translation, reasoning, coding assistance, and conversational interaction. Emergent capabilities are abilities that sufficiently large models exhibit even though they were not explicitly programmed during training (Wei et al., 2022)."
+    },
+    {
+      "id": 9,
+      "question": "According to the document, which three converging factors have driven the rapid development of generative AI systems?",
+      "answer": "The three factors are: (1) large-scale datasets, (2) increased computational power, particularly GPUs and TPUs, and (3) advances in neural network architectures."
+    },
+    {
+      "id": 10,
+      "question": "How does the document describe foundation models, and which company is frequently cited as a key driver of the foundation model paradigm?",
+      "answer": "Foundation models are general-purpose models capable of generation and adaptation across many tasks, rather than narrowly defined applications. OpenAI is frequently cited as a key driver of this paradigm."
+    },
+    {
+      "id": 11,
+      "question": "According to the document, which company released ChatGPT, in which year, and what architecture is it built upon?",
+      "answer": "ChatGPT was released by OpenAI in 2022. It is built upon instruction-tuned transformer architectures."
+    },
+    {
+      "id": 12,
+      "question": "Why do scholarly analyses describe ChatGPT as a 'technology diffusion shock', and what did its release trigger?",
+      "answer": "Within months of release it became one of the fastest-adopted digital technologies in history, transforming AI from a specialist research domain into a mass-market general-purpose technology. Its release triggered rapid competition among technology firms and intensified global investment in foundation model research."
+    },
+    {
+      "id": 13,
+      "question": "Which two model families does the document say enable the creation of realistic images and videos from textual prompts?",
+      "answer": "Diffusion models and GAN-based architectures."
+    },
+    {
+      "id": 14,
+      "question": "According to the document, what is each of these four tools known for: DALL·E, Stable Diffusion, Runway ML, and Midjourney?",
+      "answer": "DALL·E is known for text-to-image synthesis, Stable Diffusion for open-source generative imaging, Runway ML for generative video tools, and Midjourney for high-fidelity artistic image generation."
+    },
+    {
+      "id": 15,
+      "question": "What does the document mean by the term 'liquidity crisis of truth'?",
+      "answer": "It is a term some researchers use for the situation in which the ability to generate photorealistic synthetic media makes it increasingly difficult to distinguish real content from artificial content (Vaccari and Chadwick, 2020)."
+    },
+    {
+      "id": 16,
+      "question": "Which three risks do researchers highlight regarding AI-assisted coding, according to the document?",
+      "answer": "The three risks are: (1) security vulnerabilities, (2) code reliability issues, and (3) over-dependence on automated systems (Pearce et al., 2022)."
+    },
+    {
+      "id": 17,
+      "question": "Which four AI coding tools does the document list among major AI tools, and what is each described as doing?",
+      "answer": "GitHub Copilot provides real-time code suggestions and autocompletion within development environments. Cursor is an AI-powered code editor designed for intelligent software development workflows. Devin is an autonomous AI software engineering system capable of completing development tasks. Claude Code is an AI system designed to assist with programming, debugging, and technical reasoning."
+    },
+    {
+      "id": 18,
+      "question": "Which five generative AI tools does the document list, and which organisation develops each (or what is each described as)?",
+      "answer": "ChatGPT (developed by OpenAI), Claude (developed by Anthropic), Gemini (an advanced multimodal AI system from Google DeepMind), Grok (developed by xAI, with access to real-time information), and Perplexity (an AI-powered search and answer engine combining language models with web retrieval)."
+    },
+    {
+      "id": 19,
+      "question": "Which three AI video generation tools does the document list, and which architectures are they built upon?",
+      "answer": "The tools are Runway (a creative AI platform for video editing and generation), Sora (OpenAI's text-to-video model), and Kling (a video generation system capable of realistic motion and scene composition). They are built upon multimodal transformer architectures and diffusion-based video models."
+    },
+    {
+      "id": 20,
+      "question": "According to the document, what are scaling laws, and what is meant by a 'scale-driven ecosystem'?",
+      "answer": "Scaling laws (Kaplan et al., 2020) describe how increases in model size, data, and compute produce predictable performance gains. A 'scale-driven ecosystem' is the academic description of AI development in which performance is strongly correlated with computational resources and dataset size."
+    },
+    {
+      "id": 21,
+      "question": "What four key strengths of NVIDIA does the document list?",
+      "answer": "The four strengths are: (1) GPU architectures optimised for deep learning workloads, (2) large-scale AI training infrastructure, (3) software ecosystems supporting machine learning, such as CUDA and TensorRT, and (4) hardware enabling foundation model scaling."
+    },
+    {
+      "id": 22,
+      "question": "Which three infrastructure technologies does the document list as providing the processing power to train and operate large-scale AI models?",
+      "answer": "(1) CUDA-enabled GPUs developed by NVIDIA, (2) TPU accelerators developed by Google, designed for large-scale machine learning workloads, and (3) cloud-based AI platforms provided by Amazon Web Services, Microsoft Azure, and Google Cloud."
+    },
+    {
+      "id": 23,
+      "question": "What four key strengths of OpenAI does the document list?",
+      "answer": "The four strengths are: (1) development of large-scale generative foundation models, (2) multimodal systems capable of text, image, and code generation, (3) applied AI tools widely used in education, business, and research, and (4) ongoing work on AI alignment and safety governance."
+    },
+    {
+      "id": 24,
+      "question": "What four key strengths of Anthropic does the document list?",
+      "answer": "The four strengths are: (1) development of large-scale conversational models, (2) research into AI alignment and safety mechanisms, (3) interpretability and controllability of neural systems, and (4) reducing hallucination and unsafe outputs in generative models."
+    },
+    {
+      "id": 25,
+      "question": "What four key strengths of Google DeepMind does the document list?",
+      "answer": "The four strengths are: (1) reinforcement learning and decision-making systems, (2) AI for scientific discovery, such as protein folding prediction, (3) long-term research into artificial general intelligence (AGI), and (4) integration of deep learning with symbolic reasoning approaches."
+    },
+    {
+      "id": 26,
+      "question": "What four key strengths of Meta does the document list?",
+      "answer": "The four strengths are: (1) open-weight foundation models for research accessibility, (2) large-scale computer vision and NLP research, (3) social media-scale datasets for training AI systems, and (4) multimodal and multilingual AI research."
+    },
+    {
+      "id": 27,
+      "question": "What four key strengths does the document list for Microsoft, and what four for Amazon?",
+      "answer": "Microsoft: (1) integration of AI into enterprise software ecosystems, (2) cloud computing infrastructure via Azure, (3) strategic partnerships with frontier AI labs, and (4) deployment of generative AI across productivity tools. Amazon: (1) cloud-based machine learning platforms such as AWS SageMaker, (2) AI-driven logistics and supply chain optimisation, (3) large-scale data storage and processing infrastructure, and (4) enterprise AI deployment tools."
+    },
+    {
+      "id": 28,
+      "question": "What four key strengths does the document list for Tesla, and what four for xAI?",
+      "answer": "Tesla: (1) autonomous driving systems based on deep neural networks, (2) real-world large-scale data collection from vehicle fleets, (3) robotics development (e.g., humanoid automation systems), and (4) end-to-end AI perception and control systems. xAI: (1) development of large-scale conversational AI systems, (2) real-time reasoning and information integration, (3) competition in frontier model research, and (4) integration of AI with dynamic data environments."
+    },
+    {
+      "id": 29,
+      "question": "Which six Chinese AI firms does the document name as major?",
+      "answer": "Baidu, Alibaba Cloud AI, Tencent AI, ByteDance, SenseTime, and DeepSeek."
+    },
+    {
+      "id": 30,
+      "question": "Which three European AI organisations does the document name, and how does it describe the EU AI Act?",
+      "answer": "The three organisations are Mistral AI (France), Aleph Alpha (Germany), and DeepMind (UK origin, now an Alphabet subsidiary). The EU AI Act is described as the world's first comprehensive legal framework for AI risk classification and governance."
+    },
+    {
+      "id": 31,
+      "question": "What is China's Next Generation Artificial Intelligence Development Plan, who issued it and when, and what role does it give AI?",
+      "answer": "It is China's national AI strategy issued by the State Council of China in 2017. It positions AI as a core driver of national competitiveness and underpins China's strong state-driven industrial policy."
+    },
+    {
+      "id": 32,
+      "question": "What five key structural advantages does the document list for the United States in AI?",
+      "answer": "The five advantages are: (1) leadership in foundation model development, (2) dominance in AI chip design, notably GPU and accelerator markets, (3) highly developed cloud computing infrastructure, (4) strong venture capital funding for AI startups, and (5) world-leading academic institutions in computer science."
+    },
+    {
+      "id": 33,
+      "question": "Which five core technological domains does the document say humanoid robotics combines?",
+      "answer": "The five domains are: (1) artificial intelligence systems for perception, reasoning, and decision-making, (2) computer vision for environmental interpretation, (3) robotics engineering for mechanical structure and locomotion, (4) sensor fusion for integrating multi-modal data streams, and (5) control systems for balance, motion planning, and manipulation."
+    },
+    {
+      "id": 34,
+      "question": "What is embodied cognition, and how did Rodney Brooks' behaviour-based robotics challenge traditional symbolic AI?",
+      "answer": "Embodied cognition suggests that intelligence cannot be fully separated from physical interaction with the environment. Brooks' behaviour-based robotics challenged symbolic AI by demonstrating that intelligent behaviour can emerge from simple layered control systems without explicit symbolic reasoning."
+    },
+    {
+      "id": 35,
+      "question": "Which three methods do modern humanoid systems use to maintain balance in real time?",
+      "answer": "Modern systems use dynamic stability control, reinforcement learning, and model predictive control to maintain balance in real time (Kajita et al., 2014)."
+    },
+    {
+      "id": 36,
+      "question": "Which four companies does the document name as major players in humanoid robotics, and which robot or product is associated with each?",
+      "answer": "Boston Dynamics (Atlas and Spot), Tesla (Optimus), Figure AI (general-purpose humanoid systems for logistics and industrial environments), and Agility Robotics (Digit)."
+    },
+    {
+      "id": 37,
+      "question": "How does the document define SLAM (simultaneous localisation and mapping)?",
+      "answer": "SLAM enables drones to construct internal representations of unknown environments while tracking their position within them (Thrun, Burgard and Fox, 2005)."
+    },
+    {
+      "id": 38,
+      "question": "What is swarm intelligence in autonomous drone systems, and what does it enable?",
+      "answer": "Swarm intelligence is a system in which multiple drones operate collectively using decentralised coordination algorithms inspired by biological systems. It enables distributed task execution, resilience, and scalability in complex missions."
+    },
+    {
+      "id": 39,
+      "question": "Under 'Technologies Underpinning Autonomous Drone Systems', which four technologies does the document list, and what role does each play?",
+      "answer": "(1) Computer vision and perception: deep learning-based vision systems (CNNs) detect, classify, and track objects in real time. (2) Autonomous navigation and SLAM: drones construct internal representations of unknown environments while tracking their own position within them. (3) Reinforcement learning for control: drones optimise flight paths and behaviours through trial-and-error learning in simulated or real environments. (4) Sensor fusion systems: data from cameras, lidar, radar, and inertial sensors are integrated to build a coherent understanding of the environment."
+    },
+    {
+      "id": 40,
+      "question": "How does the document define lethal autonomous weapons systems (LAWS), and which four ethical and strategic concerns does it list?",
+      "answer": "LAWS are weapons capable of selecting and engaging targets with minimal human intervention. The four concerns are: (1) loss of meaningful human control over lethal force, (2) increased risk of unintended escalation in conflict, (3) accountability gaps in international humanitarian law, and (4) acceleration of global AI arms competition."
+    },
+    {
+      "id": 41,
+      "question": "What does the document mean by 'algorithmically mediated warfare', and why is AI described as a 'force multiplier'?",
+      "answer": "Algorithmically mediated warfare is a shift in which computational systems increasingly influence or determine battlefield decisions. AI is described as a 'force multiplier' because it enhances intelligence gathering, operational speed, and decision-making efficiency, providing cognitive and predictive capabilities alongside physical force."
+    },
+    {
+      "id": 42,
+      "question": "What does the document mean by an 'AI versus AI' dynamic in cyber defence, and what term does Kello (2017) use for AI's effect on cyber conflict?",
+      "answer": "Machine learning is used in cybersecurity both defensively and offensively, which produces an ongoing 'AI versus AI' dynamic. Kello (2017) describes AI's acceleration of the speed and complexity of cyber conflict as 'digital instability'."
+    },
+    {
+      "id": 43,
+      "question": "How does the document define the AI alignment problem, and what three outcomes could result if AI systems are not properly aligned?",
+      "answer": "The alignment problem is the challenge of ensuring that advanced AI systems act in accordance with human values, intentions, and ethical principles. If not aligned, AI systems could (1) manipulate human behaviour in unintended ways, (2) pursue goals that conflict with human interests, or (3) generate harmful or catastrophic outcomes despite no malicious intent."
+    },
+    {
+      "id": 44,
+      "question": "What is the difference between AGI and superintelligence according to the document, and what is 'recursive self-improvement'?",
+      "answer": "AGI is a form of AI that would possess broad, human-level cognitive abilities across a wide range of tasks; superintelligence refers to AI systems that could exceed human intelligence in almost all domains. Recursive self-improvement is the risk that AI systems rapidly enhance their own capabilities."
+    },
+    {
+      "id": 45,
+      "question": "How does the document define 'white collar automation', and which six work areas does it list as likely to be automated or transformed by AI?",
+      "answer": "White collar automation is the trend in which jobs previously considered secure because of their intellectual nature are increasingly performed by AI systems. The six areas are: (1) administrative and clerical work, (2) customer service and support roles, (3) software engineering and basic programming tasks, (4) graphic design and creative production work, (5) transportation and logistics services, and (6) legal research and document analysis."
+    },
+    {
+      "id": 46,
+      "question": "Which four types of AI-generated content does the document list under deepfakes, and which three areas does it say they put at serious risk?",
+      "answer": "The four types are: (1) fake videos of public figures, (2) synthetic voice recordings that imitate real individuals, (3) artificially generated news content, and (4) political propaganda and manipulated media narratives. The three areas at risk are: (1) democratic elections and political processes, (2) journalism and media credibility, and (3) public trust in digital information."
+    },
+    {
+      "id": 47,
+      "question": "Which four capabilities does the document say AI gives malicious actors in cybersecurity?",
+      "answer": "The four capabilities are: (1) more sophisticated hacking techniques, (2) highly personalised phishing attacks, (3) automated malware creation and distribution, and (4) large-scale coordinated cyberattacks."
+    },
+    {
+      "id": 48,
+      "question": "How does the document describe autonomous AI agents, and which four task areas are future agents expected to handle?",
+      "answer": "Autonomous AI agents are systems designed to perform complex tasks with minimal human supervision, making decisions, executing workflows, and adapting to new information in real time. Future agents are expected to handle (1) scientific and academic research, (2) software development tasks, (3) business operations, and (4) personal assistance tasks."
+    },
+    {
+      "id": 49,
+      "question": "What are brain-computer interfaces according to the document, and which four capabilities could they enable if successfully developed?",
+      "answer": "Brain-computer interfaces aim to establish direct communication pathways between the human brain and digital systems. If successfully developed, they could enable (1) direct control of digital devices through neural signals, (2) enhanced communication between humans and machines, (3) potential cognitive augmentation and memory support systems, and (4) new forms of human-AI collaboration."
+    },
+    {
+      "id": 50,
+      "question": "According to the document, what could future AI systems do in scientific discovery beyond analysing data, and in which four areas is the impact expected?",
+      "answer": "Future AI systems may actively generate hypotheses, design experiments, and discover new scientific principles. The four key areas of impact are drug discovery, physics research, climate modelling, and material science."
+    }
+  ]
+}
