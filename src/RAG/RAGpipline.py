@@ -5,6 +5,7 @@ from ..database.vectordb.VectorDBInterface import VectorDBInterface
 from ..llm.BaseLLM import BaseLLMProvider
 from ..logs.logs import logger
 from .feedback import FeedbackStore, chunk_key
+from .query_rewriter import _message_view
 
 SYSTEM_PROMPT = (
     "You are a History of Artificial Intelligence assistant. Answer using only the provided context. "
@@ -94,7 +95,7 @@ class RAGPipeline:
 
     # ---------- answering ----------
     def ask(self, question: str, k: int = 3, filters: dict | None = None,
-            rejected: dict | None = None) -> dict:
+            rejected: dict | None = None, history: list | None = None) -> dict:
         # 1. retrieve from the DB with feedback re-ranking
         ranked = self._rank(self.embed_query(question), k, filters)
 
@@ -105,7 +106,14 @@ class RAGPipeline:
             label = f"[{i}] ({source})" if source else f"[{i}]"
             parts.append(f"{label} {hit.text}")
         context = "\n\n".join(parts)
-        prompt = f"Context:\n{context}\n\nQuestion: {question}"
+        prompt = f"Context:\n{context}\n\n"
+        if history:
+            lines = ["Recent conversation:"]
+            for msg in history:
+                view = _message_view(msg)
+                lines.append(f"{view['role']}: {view['content']}")
+            prompt += "\n".join(lines) + "\n\n"
+        prompt += f"Question: {question}"
 
         if rejected:  # retry after a negative rating
             prompt += f"\n\nThe user was NOT satisfied with this previous answer:\n{rejected['answer']}\n"
@@ -127,6 +135,7 @@ class RAGPipeline:
             "chunk_keys": [chunk_key(hit.text) for hit, _ in ranked],
             "k": k,
             "filters": filters,
+            "history": history,
         }
         return {
             "interaction_id": interaction_id,
@@ -156,4 +165,5 @@ class RAGPipeline:
             k=i["k"] + extra_k,
             filters=i.get("filters"),
             rejected={"answer": i["answer"], "comment": comment},
+            history=i.get("history"),
         )
