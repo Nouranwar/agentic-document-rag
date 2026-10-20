@@ -4,14 +4,17 @@ from dotenv import load_dotenv
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
+from src.chat import ChatHistoryStore, ChatService
+from src.configdb import settings
 from src.database.connection import Database
 from src.database.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 from src.llm.llm_factory import LLMFactory
 from src.RAG.RAGpipline import RAGPipeline
+from src.RAG.query_rewriter import QueryRewritingLLM
 
 EMBEDDING_MODEL_SIZE = 1024
 
-db = Database(dsn='postgresql://postgres:postgres@localhost:5434/rag_db')
+db = Database(dsn=settings.require_database_url())
 
 with db:
     llm = LLMFactory.create('qwen')
@@ -19,23 +22,59 @@ with db:
     vector_db = factory.create()
     vector_db.connect()
 
-    rag = RAGPipeline(llm=llm, vector_db=vector_db)
+    rag = RAGPipeline(llm=llm, vector_db_provider=vector_db)
 
-    print("Chatbot ready")
+    chat = ChatService(
+        rag=rag,
+        history=ChatHistoryStore(db),
+        rewriter=QueryRewritingLLM(llm, context_messages=3),
+    )
+
+    session_id = None
+    print("Chatbot ready  (commands: /new = new session, /history = show transcript, "
+          "/rewrite on|off = toggle query rewriting, exit = quit)")
     while True:
         question = input("\nYou: ").strip()
         if not question:
             continue
         if question.lower() in ("exit", "quit"):
             break
+        if question.lower() == "/new":
+            session_id = None
+            print("Started a new session.")
+            continue
+        if question.lower().startswith("/rewrite"):
+            parts = question.split()
+            if len(parts) == 2 and parts[1] in ("on", "off"):
+                chat.rewriter.enabled = parts[1] == "on"
+            print(f"Query rewriting is {'ON' if chat.rewriter.enabled else 'OFF'}")
+            continue
+        if question.lower() == "/history":
+            if session_id is None:
+                print("No active session yet.")
+            else:
+                for m in chat.get_history(session_id):
+                    print(f"\n[{m['role']}] {m['content']}")
+                    if m["rewritten_query"] and m["rewritten_query"] != m["content"]:
+                        print(f"    (searched for: {m['rewritten_query']})")
+            continue
 
-        response = rag.ask(question)
+        try:
+            response = chat.chat(question, session_id=session_id)
+        except Exception as e:
+            print(f"Error while answering: {e}")
+            continue
+
+        session_id = response["session_id"]
+        if response["rewritten_question"] != response["question"]:
+            print(f"(rewritten query: {response['rewritten_question']})")
 
         print("\nBot:\n", response["answer"])
 
         print("\n--- Retrieved docs ---")
-        for i, doc in enumerate(response["retrieved"], start=1):
-            print(f"\n[{i}] {doc}")
+        for i, (text, score) in enumerate(response["retrieved"], start=1):
+            snippet = " ".join(text.split())
+            print(f"\n[{i}] score={score:.4f}  {snippet[:200]}")
 
 """
 "What are the main causes of plant diseases?" (Tests basic retrieval of the core subject.)
