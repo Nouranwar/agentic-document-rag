@@ -74,6 +74,9 @@ class BaseLLMProvider(ABC):
             logger.exception("[%s] embed() failed", self.__class__.__name__)
             return None
 
+    def embed_many(self, texts: list[str], **kwargs) -> list[EmbeddingResponse | None]:
+        return [self.embed_safe(text, **kwargs) for text in texts]
+
     def get_langchain_model(self, tools: Optional[list] = None):
         """Returns a LangChain compatible model, optionally bound with tools."""
         raise NotImplementedError
