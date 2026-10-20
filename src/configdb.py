@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from dotenv import load_dotenv
 load_dotenv()
 def _database_url() -> str:
-    return os.getenv("DATABASE_URL", "")
+    return os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5434/rag_db")
 
 
 @dataclass(frozen=True)

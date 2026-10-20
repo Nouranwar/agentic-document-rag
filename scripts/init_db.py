@@ -1,6 +1,9 @@
+import os
 import sys
-from ..src.configdb import settings
-from configdb import settings
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.configdb import settings
 from src.database.connection import Database
 from src.database.migrate import apply_migrations
 

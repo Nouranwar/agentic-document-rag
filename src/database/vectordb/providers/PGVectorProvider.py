@@ -2,13 +2,17 @@ from ..VectorDBInterface import VectorDBInterface
 from ..VectorDBEnums import PgVectorTableSchemeEnums
 import logging
 from src.models import RetrievedDocument
+from src.retrieval.bm25_retriever import BM25Retriever
 
 class PGVectorProvider(VectorDBInterface):
 
-    def __init__(self, db_client, default_vector_size: int = 786):
+    COLLECTION_NAME = "documents_collection"
+
+    def __init__(self, db_client, default_vector_size: int = 786, collection_name: str = COLLECTION_NAME):
         
         self.db_client = db_client 
         self.default_vector_size = default_vector_size
+        self.collection_name = collection_name
 
         self.logger = logging.getLogger("uvicorn")
 
@@ -19,37 +23,33 @@ class PGVectorProvider(VectorDBInterface):
                 cur.execute("CREATE EXTENSION IF NOT EXISTS vector")
             conn.commit()
 
-    def is_collection_existed(self, collection_name: str):
+    def is_collection_existed(self):
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
-                cur.execute('SELECT 1 FROM pg_tables WHERE tablename = %s', (collection_name,))
+                cur.execute('SELECT 1 FROM pg_tables WHERE tablename = %s', (self.collection_name,))
                 return cur.fetchone() is not None
             
-    def delete_collection(self, collection_name: str):
+    def delete_collection(self):
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
-                self.logger.info(f"Deleting collection: {collection_name}")
-                cur.execute(f'DROP TABLE IF EXISTS {collection_name}')
+                self.logger.info(f"Deleting collection: {self.collection_name}")
+                cur.execute(f'DROP TABLE IF EXISTS {self.collection_name}')
             conn.commit()
         return True
 
-    def create_collection(self, collection_name: str,
-                                embedding_size: int,
-                                do_reset: bool = True):
+    def create_collection(self, embedding_size: int, do_reset: bool = True):
         if do_reset:
-            self.delete_collection(collection_name=collection_name)
+            self.delete_collection()
 
-        if not self.is_collection_existed(collection_name=collection_name):
-            self.logger.info(f"Creating collection: {collection_name}")
+        if not self.is_collection_existed():
+            self.logger.info(f"Creating collection: {self.collection_name}")
             with self.db_client.connection() as conn:
                 with conn.cursor() as cur:
                     cur.execute(
-                        f'CREATE TABLE {collection_name} ('
-                            f'{PgVectorTableSchemeEnums.ID.value} bigserial PRIMARY KEY,'
-                            f'{PgVectorTableSchemeEnums.TEXT.value} text, '
-                            f'{PgVectorTableSchemeEnums.VECTOR.value} vector({embedding_size}), '
-                            f'{PgVectorTableSchemeEnums.FILE_NAME.value} varchar(512), '
-                            f'{PgVectorTableSchemeEnums.CHUNK_ID.value} varchar(255)'
+                        f'CREATE TABLE {self.collection_name} ('
+                            f'{PgVectorTableSchemeEnums.ID.value} bigserial PRIMARY KEY, '
+                            f'{PgVectorTableSchemeEnums.CHUNK_ID.value} UUID NOT NULL REFERENCES document_chunks(id) ON DELETE CASCADE, '
+                            f'{PgVectorTableSchemeEnums.VECTOR.value} vector({embedding_size})'
                         ')'
                     )
                 conn.commit()
@@ -57,94 +57,62 @@ class PGVectorProvider(VectorDBInterface):
 
         return False
 
-    def insert_one(self, collection_name: str, text: str, vector: list,
-                            metadata: dict = None, 
-                            record_id: str = None):
-            
-            if not self.is_collection_existed(collection_name):
-                self.logger.error(f"Can not insert new record to non-existed collection: {collection_name}")
-                return False
-            
-            try:
-                _ = self.client.upload_records(
-                    collection_name=collection_name,
-                    records=[
-                        models.Record(
-                            id=[record_id],
-                            vector=vector,
-                            payload={
-                                "text": text, "metadata": metadata
-                            }
-                        )
-                    ]
-                )
-            except Exception as e:
-                self.logger.error(f"Error while inserting batch: {e}")
-                return False
-
-            return True
-
-    def insert_many(self, collection_name: str, texts: list,
-                         vectors: list, file_names: list = None,
+    def insert_many(self, texts: list = None,
+                         vectors: list = None, file_names: list = None,
                          record_ids: list = None, batch_size: int = 50):
         
-        if not self.is_collection_existed(collection_name=collection_name):
-            self.logger.error(f"Can not insert new records to non-existed collection: {collection_name}")
+        if not self.is_collection_existed():
+            self.logger.error(f"Can not insert new records to non-existed collection: {self.collection_name}")
             return False
         
         if len(vectors) != len(record_ids):
-            self.logger.error(f"Invalid data items for collection: {collection_name}")
+            self.logger.error(f"Invalid data items for collection: {self.collection_name}")
             return False
-        
-        if not file_names or len(file_names) == 0:
-            file_names = [None] * len(texts)
         
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
-                for i in range(0, len(texts), batch_size):
-                    batch_texts = texts[i:i+batch_size]
+                for i in range(0, len(vectors), batch_size):
                     batch_vectors = vectors[i:i + batch_size]
-                    batch_file_names = file_names[i:i + batch_size]
                     batch_record_ids = record_ids[i:i + batch_size]
 
-                    for _text, _vector, _file_name, _record_id in zip(batch_texts, batch_vectors, batch_file_names, batch_record_ids):
+                    for _vector, _record_id in zip(batch_vectors, batch_record_ids):
                         # Cast list to string format recognized by pgvector '[1.0, 2.0, ...]'
                         vec_str = "[" + ",".join([str(v) for v in _vector]) + "]"
                         
                         cur.execute(f'''
-                            INSERT INTO {collection_name} 
-                            ({PgVectorTableSchemeEnums.TEXT.value}, 
-                             {PgVectorTableSchemeEnums.VECTOR.value}, 
-                             {PgVectorTableSchemeEnums.FILE_NAME.value}, 
-                             {PgVectorTableSchemeEnums.CHUNK_ID.value}) 
-                            VALUES (%s, %s, %s, %s)
-                        ''', (_text, vec_str, _file_name, _record_id))
+                            INSERT INTO {self.collection_name} 
+                            ({PgVectorTableSchemeEnums.CHUNK_ID.value}, 
+                             {PgVectorTableSchemeEnums.VECTOR.value}) 
+                            VALUES (%s, %s)
+                        ''', (_record_id, vec_str))
             conn.commit()
 
         return True
 
-    def delete_by_file_name(self, collection_name: str, file_name: str) -> int:
+    def delete_by_file_name(self, file_name: str) -> int:
 
-        if not self.is_collection_existed(collection_name=collection_name):
-            self.logger.error(f"Can not delete records from a non-existed collection: {collection_name}")
+        if not self.is_collection_existed():
+            self.logger.error(f"Can not delete records from a non-existed collection: {self.collection_name}")
             return 0
 
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
-                cur.execute(
-                    f'DELETE FROM {collection_name} '
-                    f'WHERE {PgVectorTableSchemeEnums.FILE_NAME.value} = %s',
-                    (file_name,)
-                )
+                cur.execute(f'''
+                    DELETE FROM {self.collection_name} v
+                    USING document_chunks c, documents d
+                    WHERE v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = c.id
+                      AND c.document_id = d.id
+                      AND d.filename = %s
+                ''', (file_name,))
                 deleted = cur.rowcount
             conn.commit()
 
-        self.logger.info(f"Deleted {deleted} chunks of '{file_name}' from {collection_name}")
+        self.logger.info(f"Deleted {deleted} chunks of '{file_name}' from {self.collection_name}")
         return deleted
     
-    def search_by_vector(self, collection_name: str, vector: list, limit: int):
-        if not self.is_collection_existed(collection_name=collection_name):
-            self.logger.error(f"Can not search for records in a non-existed collection: {collection_name}")
+    def search_by_vector(self, vector: list, limit: int):
+        if not self.is_collection_existed():
+            self.logger.error(f"Can not search for records in a non-existed collection: {self.collection_name}")
             return False
         
         vec_str = "[" + ",".join([str(v) for v in vector]) + "]"
@@ -152,9 +120,12 @@ class PGVectorProvider(VectorDBInterface):
         with self.db_client.connection() as conn:
             with conn.cursor() as cur:
                 cur.execute(f'''
-                    SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, 
-                           1 - ({PgVectorTableSchemeEnums.VECTOR.value} <=> %s::vector) as score
-                    FROM {collection_name}
+                    SELECT c.content as text, 
+                           1 - (v.{PgVectorTableSchemeEnums.VECTOR.value} <=> %s::vector) as score
+                    FROM {self.collection_name} v
+                    JOIN document_chunks c ON v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = c.id
+                    JOIN documents d ON c.document_id = d.id
+                    WHERE d.deleted_at IS NULL
                     ORDER BY score DESC 
                     LIMIT %s
                 ''', (vec_str, limit))
@@ -168,4 +139,38 @@ class PGVectorProvider(VectorDBInterface):
                     )
                     for record in records
                 ]
+
+    def search_by_bm25(self, query: str, limit: int = 5):
+        if not self.is_collection_existed():
+            self.logger.error(f"Can not search in non-existed collection: {self.collection_name}")
+            return []
+
+        retriever = BM25Retriever(db_client=self.db_client, collection_name=self.collection_name)
+        return retriever.search(query=query, top_k=limit)
+
+
+    def rrf_merge(self, ranked_lists: list, limit: int = 5, k: int = 60):
+        scores = {}
+
+        for ranked_list in ranked_lists:
+            for rank, doc in enumerate(ranked_list or [], start=1):
+                scores[doc.text] = scores.get(doc.text, 0.0) + (1.0 / (k + rank))
+
+        sorted_chunks = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+        return [
+            RetrievedDocument(text=chunk, score=round(float(score), 4))
+            for chunk, score in sorted_chunks[:limit]
+        ]
+
+    def hybrid_search(self, query: str, vector: list, limit: int = 5):
+        vector_results = self.search_by_vector(vector=vector, limit=limit * 2)
+        bm25_results = self.search_by_bm25(query=query, limit=limit * 2)
+
+        return self.rrf_merge([vector_results, bm25_results], limit=limit)
+
+    hyprid_search = hybrid_search
+
+
+
 

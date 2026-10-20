@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
 from typing import Any
 from uuid import uuid4
+from pydantic import BaseModel
+from typing import  Any
 
 @dataclass
 class Document:
@@ -11,6 +13,9 @@ class Document:
     metadata: dict[str, Any] = field(default_factory=dict)
     content_hash: str = ""
     id: str = field(default_factory=lambda: str(uuid4()))
+    uploaded_at: Any = None
+    updated_at: Any = None
+    deleted_at: Any = None
 
 @dataclass
 class DocumentChunk:
@@ -19,13 +24,26 @@ class DocumentChunk:
     chunk_index: int
     metadata: dict[str, Any] = field(default_factory=dict)
     id: str = field(default_factory=lambda: str(uuid4()))
+    start_char: int = 0
+    end_char: int = 0
+    created_at: Any = None
 
 @dataclass
 class ProcessedDocument:
     document: Document
     chunks: list[DocumentChunk]
-from pydantic import BaseModel
-from typing import Optional, Dict, Any
+
+@dataclass
+class AuditEntry:
+    id: int
+    entity_type: str
+    entity_id: str
+    action: str
+    old_data: Any = None
+    new_data: Any = None
+    changed_at: Any = None
+
+
 
 class RetrievedDocument(BaseModel):
     text: str

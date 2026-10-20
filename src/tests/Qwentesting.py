@@ -7,6 +7,7 @@ from ..database.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 
 from ..llm.llm_factory import LLMFactory
 from ..RAG.RAGpipline import RAGPipeline
+from ..RAG.query_rewriter import QueryRewritingLLM
 
 load_dotenv()
 
@@ -116,6 +117,7 @@ def run_question(pipeline: RAGPipeline, provider, question: str) -> None:
 
 if __name__ == "__main__":
     llm = LLMFactory.create("qwen")  # reads GROQ_API_KEY / GROQ_MODEL from .env
+    llm = QueryRewritingLLM(llm)
     print("Groq available:", llm.is_available())
 
     # Must equal the size of the vectors already stored in Postgres.

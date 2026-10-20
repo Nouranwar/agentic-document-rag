@@ -6,20 +6,19 @@ from dotenv import load_dotenv
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.database.connection import Database
 from src.database.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
+from src.repositories.postgres import PostgresDocumentRepository
+from src.repositories.base import DuplicateDocumentError
 from src.ingestion.pipeline import DocumentPipeline
 from src.ingestion.loaders.factory import LoaderFactory
 from src.ingestion.cleaner import TextCleaner
 from src.ingestion.chunker import FixedSizeChunker
 from src.llm.llm_factory import LLMFactory
-# from ..src.configdb import settings
-# from ..src.configdb import settings
 
 DOCS_FOLDER = "docs"
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
 COLLECTION_NAME = "documents_collection"
 EMBEDDING_SIZE = 1024  
 DEFAULT_DB_URL = "postgresql://postgres:postgres@localhost:5434/rag_db"
-
 
 
 def embed_chunks(llm, chunks):
@@ -33,10 +32,6 @@ def embed_chunks(llm, chunks):
     return texts, vectors, ids
 
 
-    # print("\n3. Connecting to VectorDB and inserting...")
-    # # Use the DB URL from settings (or fallback to your local one)
-    # db_url ="postgresql://postgres:postgres@localhost:5434/rag_db"
-    # db = Database(dsn=db_url)
 def main():
     load_dotenv()
 
@@ -44,8 +39,9 @@ def main():
     llm.api_key = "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"
     pipeline = DocumentPipeline(LoaderFactory(), TextCleaner(), FixedSizeChunker(500, 50))
 
-    db = Database(dsn= DEFAULT_DB_URL)
+    db = Database(dsn=DEFAULT_DB_URL)
     with db:
+        repo = PostgresDocumentRepository(db)
         factory = VectorDBProviderFactory(embedding_size=EMBEDDING_SIZE, db_client=db)
         provider = factory.create()
         provider.connect()
@@ -60,6 +56,19 @@ def main():
 
             print(f"\nProcessing file: {filename}...")
             doc = pipeline.process(file_path)
+
+            # 1. Save document and chunks to PostgreSQL (documents & document_chunks)
+            try:
+                repo.save(doc)
+            except DuplicateDocumentError:
+                row = repo._fetch_one(
+                    "SELECT id FROM documents WHERE content_hash = %s AND deleted_at IS NULL",
+                    (doc.document.content_hash,)
+                )
+                if row:
+                    doc.chunks = repo.get_chunks(str(row["id"]))
+
+            # 2. Embed chunks and save vectors to VectorDB (documents_collection)
             texts, vectors, ids = embed_chunks(llm, doc.chunks)
 
             if vectors:
@@ -70,3 +79,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
