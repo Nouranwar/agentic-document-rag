@@ -5,26 +5,12 @@ from .history import ChatHistoryStore
 
 
 class ChatService:
-    """The layer between the chatbot UI and the RAG pipeline.
-
-    For every turn it:
-      1. loads the last messages of the session from Postgres,
-      2. rewrites the incoming question with an LLM that sees that recent context,
-      3. saves the user message (original + rewritten query),
-      4. answers through RAGPipeline.ask(),
-      5. saves the assistant response together with the retrieved chunks.
-
-    Pass the RAW llm to RAGPipeline (not the QueryRewritingLLM wrapper), otherwise
-    the query would be rewritten twice - here (with conversation context) and again
-    inside embed_safe().
-    """
-
     def __init__(
         self,
         rag: RAGPipeline,
         history: ChatHistoryStore,
         rewriter: QueryRewritingLLM | None = None,
-        context_messages: int = 3,   # last N messages given to the rewriter LLM
+        context_messages: int = 3,
     ):
         self.rag = rag
         self.history = history
@@ -88,7 +74,6 @@ class ChatService:
         }
 
     def get_history(self, session_id: str, limit: int | None = None) -> list[dict]:
-        """The stored transcript of a session as plain dicts (for display)."""
         return [
             {
                 "role": m.role,

@@ -30,7 +30,7 @@ class QueryRewritingLLM:
         self.enabled = enabled
         self._cache_size = cache_size
         self._cache: dict[str, str] = {}
-        self.context_messages = context_messages  # how many recent messages the LLM sees
+        self.context_messages = context_messages
 
     def embed_safe(self, text: str, **kwargs):
         if kwargs.get("is_query"):
@@ -62,9 +62,6 @@ class QueryRewritingLLM:
 
     @staticmethod
     def _looks_like_answer(query: str, rewrite: str) -> bool:
-        """The model occasionally *answers* the question instead of rewriting it
-        (long prose, no question mark). Detect that so we can fall back to the
-        original query instead of searching with an answer."""
         if "?" in rewrite:
             return False
         return len(rewrite) > 1.5 * len(query) + 40

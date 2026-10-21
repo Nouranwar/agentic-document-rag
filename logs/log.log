@@ -5032,3 +5032,384 @@ groq.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached
 2026-10-20 15:16:32,925 - root - INFO - [QueryRewriter] 'What did the 2017 transformer architecture (Vaswani et al.) replace, and with what?' -> 'What neural network architecture did the 2017 transformer model by Vaswani et al. replace, and what mechanism did it introduce?'
 2026-10-20 15:16:37,215 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
 2026-10-20 15:16:37,225 - root - INFO - [ChatService] session=b53c545a 'What did the 2017 transformer architecture (Vaswani et al.) replace, and with what?' -> 'What neural network architecture did the 2017 transformer model by Vaswani et al. replace, and what mechanism did it introduce?'
+2026-10-20 17:14:06,044 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:06,248 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large "HTTP/1.1 200 OK"
+2026-10-20 17:14:06,453 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:06,657 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:06,863 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:07,015 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-20 17:14:07,784 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:07,989 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large "HTTP/1.1 200 OK"
+2026-10-20 17:14:12,216 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-20 17:14:12,496 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:12,499 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-20 17:14:12,513 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-20 17:14:12,700 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:12,714 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-20 17:14:12,718 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-20 17:14:12,907 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:12,931 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-20 17:14:13,085 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:13,114 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-20 17:14:13,420 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:13,443 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-20 17:14:13,621 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:13,825 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:14,036 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:14,237 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:14,434 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:14,646 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:14,850 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:15,039 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:15,261 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:14:15,669 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:14:20,281 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:14:20,535 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:20,697 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-20 17:14:21,614 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:14:21,802 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:14:21,823 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-20 17:14:21,979 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:14:22,136 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:14:22,168 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-20 17:14:27,771 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:14:42,706 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:14:48,749 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:14:48,785 - root - INFO - [QueryRewriter] 'What is generative AI?' -> 'What is generative artificial intelligence?'
+2026-10-20 17:14:50,658 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:14:58,392 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:14:58,394 - root - INFO - [QueryRewriter] 'How do generative models differ from discriminative models?' -> 'How do generative models differ from discriminative models in machine learning?'
+2026-10-20 17:15:00,835 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:16:00,937 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:01,142 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large "HTTP/1.1 200 OK"
+2026-10-20 17:16:01,346 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:01,550 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:01,756 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:01,940 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-20 17:16:02,677 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/roberta-large "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:02,883 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/FacebookAI/roberta-large "HTTP/1.1 200 OK"
+2026-10-20 17:16:07,207 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-20 17:16:07,390 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:07,402 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-20 17:16:07,592 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:07,592 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-20 17:16:07,602 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-20 17:16:07,605 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-20 17:16:07,797 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:07,809 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-20 17:16:08,007 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:08,020 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-20 17:16:08,207 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:08,227 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-20 17:16:08,416 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:08,618 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:08,824 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:09,027 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:09,234 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:09,439 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:09,641 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:09,847 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:10,059 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:16:10,629 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:16:14,456 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:16:14,658 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:14,862 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-20 17:16:15,682 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:16:15,886 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-20 17:16:15,896 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-20 17:16:16,059 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-20 17:16:16,213 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-20 17:16:16,222 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-20 17:16:20,911 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:16:31,251 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:16:40,875 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:16:52,965 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:17:02,890 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:17:11,803 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:17:23,680 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:17:31,052 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:17:42,327 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:17:50,611 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:18:02,846 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:18:10,637 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:18:17,392 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:18:27,270 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:18:38,432 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:18:45,189 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:19:05,801 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:19:21,369 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:19:33,527 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:19:44,994 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:19:58,102 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:20:10,528 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:20:24,051 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:20:33,377 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:20:43,247 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:20:54,725 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:21:06,160 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:21:19,475 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:21:32,003 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:21:40,253 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:21:50,401 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:22:00,566 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:22:13,749 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:22:23,635 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:22:36,927 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:22:49,210 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:23:02,434 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:23:13,479 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:23:28,122 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:23:45,940 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:24:07,839 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:24:19,498 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:24:30,380 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:24:45,856 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:25:00,590 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:25:14,141 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:25:34,248 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:25:51,584 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:26:06,415 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:26:20,664 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:26:34,504 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:26:34,537 - root - INFO - [QueryRewriter] 'What is generative AI?' -> 'What is generative artificial intelligence?'
+2026-10-20 17:26:37,661 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:26:49,643 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:26:49,692 - root - INFO - [QueryRewriter] 'How do generative models differ from discriminative models?' -> 'How do generative models differ from discriminative models in machine learning?'
+2026-10-20 17:26:53,099 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:01,946 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:02,016 - root - INFO - [QueryRewriter] 'Which neural architectures are typically used to build generative AI systems?' -> 'Common neural network architectures used in generative AI systems'
+2026-10-20 17:27:05,722 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:15,347 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:15,380 - root - INFO - [QueryRewriter] 'What did the 2017 transformer architecture (Vaswani et al.) replace, and with what?' -> 'What did the 2017 Transformer architecture by Vaswani et al. replace, and what did it replace it with?'
+2026-10-20 17:27:19,441 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:25,795 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:25,841 - root - INFO - [QueryRewriter] 'Why was the transformer architecture an important milestone for language models?' -> 'Why was the Transformer architecture a significant milestone in the development of natural language processing and large language models?'
+2026-10-20 17:27:29,475 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:41,463 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:27:41,503 - root - INFO - [QueryRewriter] 'What are large language models (LLMs) and how are they trained?' -> 'What are large language models (LLMs) and what are the methods and processes used to train them?'
+2026-10-20 17:27:45,655 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:06,959 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:07,005 - root - INFO - [QueryRewriter] 'Which LLM families does the document list as prominent?' -> 'Which LLM families are listed as prominent in the document?'
+2026-10-20 17:28:10,847 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:17,492 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:17,570 - root - INFO - [QueryRewriter] 'What tasks can LLMs perform, and what are emergent capabilities?' -> 'What are the key tasks that large language models (LLMs) can perform, and what are emergent capabilities in the context of LLMs?'
+2026-10-20 17:28:21,728 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:32,533 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:32,585 - root - INFO - [QueryRewriter] 'Which three converging factors drove the rapid development of generative AI?' -> 'What are the three converging factors that drove the rapid development of generative AI?'
+2026-10-20 17:28:36,412 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:42,695 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:28:42,739 - root - INFO - [QueryRewriter] 'What is a foundation model?' -> 'Definition and characteristics of a foundation model'
+2026-10-20 17:28:45,967 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:00,103 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:00,142 - root - INFO - [QueryRewriter] 'What architecture is ChatGPT built upon?' -> 'What is the underlying architecture of ChatGPT?'
+2026-10-20 17:29:03,276 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:13,523 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:13,588 - root - INFO - [QueryRewriter] "Why is ChatGPT described as a 'technology diffusion shock'?" -> 'Why is ChatGPT characterized as a technology diffusion shock in economic or technological literature?'
+2026-10-20 17:29:17,782 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:27,856 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:27,901 - root - INFO - [QueryRewriter] 'Which model architectures enable AI image and video generation from text prompts?' -> 'Which model architectures enable AI image and video generation from text prompts?'
+2026-10-20 17:29:31,844 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:41,443 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:29:41,489 - root - INFO - [QueryRewriter] 'What are DALL·E, Stable Diffusion, Runway ML, and Midjourney known for?' -> 'What are the primary functions and capabilities of the AI image generation models DALL·E, Stable Diffusion, Runway ML, and Midjourney?'
+2026-10-20 17:29:46,047 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:30:01,543 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:30:01,583 - root - INFO - [QueryRewriter] "What does the term 'liquidity crisis of truth' describe?" -> 'What is the meaning of the term “liquidity crisis of truth”'
+2026-10-20 17:30:07,281 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:30:17,517 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:30:17,552 - root - INFO - [QueryRewriter] 'How has AI changed software engineering, and what risks are noted?' -> 'How has artificial intelligence transformed the field of software engineering, and what specific risks and challenges are associated with its adoption?'
+2026-10-20 17:30:21,955 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:30:46,029 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:30:46,067 - root - INFO - [QueryRewriter] 'Which AI coding tools does the document list among major tools?' -> 'List of major AI coding tools'
+2026-10-20 17:30:49,221 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:31:10,014 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:31:10,120 - root - INFO - [QueryRewriter] 'Which generative AI chat tools does the document list, and who develops them?' -> 'Which generative AI chat tools are listed in the document, and who are their developers?'
+2026-10-20 17:31:15,776 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:31:32,945 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:31:33,001 - root - INFO - [QueryRewriter] 'Which AI video generation tools are listed, and what architectures underlie them?' -> 'Which AI video generation tools are listed, and what underlying architectures do they use?'
+2026-10-20 17:31:37,558 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:31:51,524 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:31:51,578 - root - INFO - [QueryRewriter] "What are scaling laws, and what is a 'scale-driven ecosystem'?" -> 'What are scaling laws in complex systems, and what is a scale-driven ecosystem?'
+2026-10-20 17:32:06,587 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:32:24,202 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:32:24,245 - root - INFO - [QueryRewriter] 'What AI hardware and software stack does NVIDIA provide?' -> 'NVIDIA AI hardware and software stack components'
+2026-10-20 17:32:28,485 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:32:39,512 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:32:39,549 - root - INFO - [QueryRewriter] 'Which infrastructure technologies are used to train large foundation models?' -> 'What infrastructure technologies are used to train large foundation models?'
+2026-10-20 17:32:42,819 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:32:53,787 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:32:53,818 - root - INFO - [QueryRewriter] "What are OpenAI's key strengths according to the document?" -> "What are OpenAI's key strengths according to the document?"
+2026-10-20 17:32:57,400 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:07,203 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:07,244 - root - INFO - [QueryRewriter] "What are Anthropic's key strengths according to the document?" -> 'What are the key strengths of Anthropic as described in the document?'
+2026-10-20 17:33:11,188 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:22,047 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:22,085 - root - INFO - [QueryRewriter] 'What is Google DeepMind known for?' -> 'Google DeepMind'
+2026-10-20 17:33:25,840 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:40,891 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:40,998 - root - INFO - [QueryRewriter] "What is Meta's role in the AI ecosystem?" -> "What is Meta's role in the AI ecosystem?"
+2026-10-20 17:33:45,116 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:57,580 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:33:57,633 - root - INFO - [QueryRewriter] "What are Microsoft's and Amazon's core AI strengths?" -> 'What are the core artificial intelligence strengths and capabilities of Microsoft and Amazon?'
+2026-10-20 17:34:01,466 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:34:19,199 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:34:19,267 - root - INFO - [QueryRewriter] "What are Tesla's and xAI's core AI strengths?" -> 'What are the core artificial intelligence strengths and capabilities of Tesla and xAI?'
+2026-10-20 17:34:22,975 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:34:39,262 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:34:39,310 - root - INFO - [QueryRewriter] 'Which Chinese AI companies does the document name?' -> 'List of Chinese AI companies mentioned in the document'
+2026-10-20 17:34:43,072 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:34:55,602 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:34:55,643 - root - INFO - [QueryRewriter] 'Which European AI organisations are named, and what is the EU AI Act?' -> 'Which European AI organisations are named, and what is the EU AI Act?'
+2026-10-20 17:34:59,108 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:35:09,054 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:35:09,114 - root - INFO - [QueryRewriter] "What is China's Next Generation Artificial Intelligence Development Plan?" -> "What is the content and key objectives of China's Next Generation Artificial Intelligence Development Plan?"
+2026-10-20 17:35:13,098 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:35:25,850 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:35:25,886 - root - INFO - [QueryRewriter] 'What structural advantages give the United States its leading AI position?' -> "What structural advantages contribute to the United States' leading position in artificial intelligence?"
+2026-10-20 17:35:30,763 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:35:47,249 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:35:47,281 - root - INFO - [QueryRewriter] 'Which technological domains does humanoid robotics combine?' -> 'Humanoid robotics'
+2026-10-20 17:35:51,138 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:36:19,397 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:36:19,428 - root - INFO - [QueryRewriter] "What is embodied cognition, and how did Rodney Brooks' approach differ from symbolic AI?" -> "What is embodied cognition, and how did Rodney Brooks' behavior-based robotics approach differ from traditional symbolic AI?"
+2026-10-20 17:36:24,518 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:36:39,578 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:36:39,626 - root - INFO - [QueryRewriter] 'Which techniques do humanoid robots use for learning motor skills and balance?' -> 'Humanoid robot motor skill and balance learning techniques'
+2026-10-20 17:36:43,352 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:36:57,940 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:36:58,003 - root - INFO - [QueryRewriter] 'Which companies are named as major players in humanoid robotics?' -> 'Which companies are identified as major players in the humanoid robotics industry?'
+2026-10-20 17:37:01,690 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:37:11,523 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:37:11,553 - root - INFO - [QueryRewriter] 'What is SLAM (simultaneous localisation and mapping)?' -> 'What is SLAM (Simultaneous Localization and Mapping) in robotics and computer vision?'
+2026-10-20 17:37:14,795 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:37:24,525 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:37:24,551 - root - INFO - [QueryRewriter] 'What is swarm intelligence in autonomous drone systems?' -> 'What is swarm intelligence in autonomous drone systems?'
+2026-10-20 17:37:29,133 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:37:41,457 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:37:41,497 - root - INFO - [QueryRewriter] 'What technologies underpin autonomous AI drones?' -> 'What are the core technologies and components that enable autonomous AI drones to operate, including computer vision, machine learning, sensor fusion, and navigation systems?'
+2026-10-20 17:37:46,458 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:38:05,950 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:38:05,983 - root - INFO - [QueryRewriter] 'What are lethal autonomous weapons systems (LAWS) and what concerns do they raise?' -> 'What are lethal autonomous weapons systems (LAWS) and what ethical, legal, and safety concerns do they raise?'
+2026-10-20 17:38:10,578 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:38:34,569 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:38:34,598 - root - INFO - [QueryRewriter] "What does 'algorithmically mediated warfare' mean, and why is AI called a 'force multiplier'?" -> 'What is the definition of algorithmically mediated warfare, and why is artificial intelligence referred to as a force multiplier in military contexts?'
+2026-10-20 17:38:39,382 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:38:49,209 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:38:49,235 - root - INFO - [QueryRewriter] "What does 'AI versus AI' mean in cyber conflict?" -> 'What is the meaning of "AI versus AI" in the context of cyber conflict and cybersecurity?'
+2026-10-20 17:38:53,205 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:06,351 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:06,383 - root - INFO - [QueryRewriter] 'What is the AI alignment problem?' -> 'What is the AI alignment problem?'
+2026-10-20 17:39:09,694 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:23,996 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:24,029 - root - INFO - [QueryRewriter] 'What is the difference between AGI and superintelligence, and what is recursive self-improvement?' -> 'What is the difference between Artificial General Intelligence (AGI) and superintelligence, and what is recursive self-improvement?'
+2026-10-20 17:39:28,536 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:41,639 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:41,668 - root - INFO - [QueryRewriter] "What is 'white-collar automation'?" -> 'What is white-collar automation?'
+2026-10-20 17:39:45,376 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:54,138 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:39:54,189 - root - INFO - [QueryRewriter] 'What are the main risks associated with deepfakes?' -> 'What are the primary security, privacy, and societal risks associated with deepfake technology?'
+2026-10-20 17:39:59,884 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:40:20,963 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:40:21,014 - root - INFO - [QueryRewriter] 'How does AI enhance cybersecurity threats?' -> 'How does artificial intelligence enhance cybersecurity threats?'
+2026-10-20 17:40:24,383 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:40:38,272 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:40:38,300 - root - INFO - [QueryRewriter] 'What are autonomous AI agents expected to do beyond 2026?' -> 'What are the projected capabilities and expected roles of autonomous AI agents beyond the year 2026?'
+2026-10-20 17:40:42,372 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:40:58,918 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:40:58,947 - root - INFO - [QueryRewriter] "What are brain-computer interfaces (BCIs) in the context of AI's future?" -> 'What are brain-computer interfaces (BCIs) and how do they relate to the future development and integration of artificial intelligence (AI)?'
+2026-10-20 17:41:03,939 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:41:17,229 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-20 17:41:17,260 - root - INFO - [QueryRewriter] 'How is AI expected to change scientific discovery?' -> 'How is artificial intelligence expected to transform and accelerate the process of scientific discovery?'
+2026-10-20 17:41:21,583 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:37:38,619 - root - INFO - [QueryRewriter] 'How does it differ from normal RAG?' -> 'How does Agentic RAG differ from traditional RAG systems?'
+2026-10-21 10:37:38,619 - root - INFO - [QueryRewriter] rejected answer-like rewrite for 'How does it differ from normal RAG?'
+2026-10-21 10:37:38,622 - root - INFO - [QueryRewriter] 'And how does it work?' -> 'Rewritten once'
+2026-10-21 10:37:38,622 - root - INFO - [QueryRewriter] 'And how does it work?' -> 'Rewritten once'
+2026-10-21 10:37:38,622 - root - INFO - [QueryRewriter] 'q' -> 'x'
+2026-10-21 10:37:57,094 - httpx - INFO - HTTP Request: GET https://api.groq.com/openai/v1/models "HTTP/1.1 200 OK"
+2026-10-21 10:37:57,113 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-21 10:37:57,298 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:37:57,311 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 10:37:57,503 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:37:57,513 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 10:37:57,516 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-21 10:37:57,708 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:37:57,709 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-21 10:37:57,720 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 10:37:57,913 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:37:57,923 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-21 10:37:58,118 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:37:58,131 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 10:37:58,289 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:58,436 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:58,581 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:58,734 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:58,891 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:59,039 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:59,183 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:59,341 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:37:59,491 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:37:59,648 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:02,116 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:02,291 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:02,440 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-21 10:38:03,647 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:03,851 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:03,861 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:04,056 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:04,264 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:04,274 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-21 10:38:09,933 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:40,206 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:40,216 - root - INFO - [QueryRewriter] 'What is Agentic RAG?' -> 'What is Agentic RAG (Retrieval-Augmented Generation) and how does it differ from traditional RAG systems?'
+2026-10-21 10:38:40,238 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-21 10:38:40,513 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:40,516 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-21 10:38:40,527 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:40,695 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:40,706 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:40,707 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-21 10:38:40,921 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:40,930 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:41,126 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:41,137 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:41,331 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:41,342 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:41,535 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:41,740 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:41,944 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:42,149 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:42,356 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:42,560 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:42,725 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:42,907 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:43,073 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:43,277 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:45,922 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:46,111 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:46,263 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-21 10:38:47,679 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:47,830 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 10:38:47,843 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-21 10:38:47,996 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-21 10:38:48,155 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 10:38:48,182 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-21 10:38:52,287 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:52,347 - root - INFO - [ChatService] session=5f6a8d8d 'What is Agentic RAG?' -> 'What is Agentic RAG (Retrieval-Augmented Generation) and how does it differ from traditional RAG systems?'
+2026-10-21 10:38:52,596 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:52,597 - root - INFO - [QueryRewriter] 'how does it differ from normal RAG?' -> 'How does Agentic RAG differ from traditional RAG systems?'
+2026-10-21 10:38:54,541 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:54,557 - root - INFO - [ChatService] session=5f6a8d8d 'how does it differ from normal RAG?' -> 'How does Agentic RAG differ from traditional RAG systems?'
+2026-10-21 10:38:54,797 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:54,798 - root - INFO - [QueryRewriter] 'how does it differ from normal RAG?' -> 'How does GraphRAG differ from traditional or standard Retrieval-Augmented Generation (RAG) systems in terms of architecture, data representation, and retrieval mechanisms?'
+2026-10-21 10:38:56,934 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 10:38:56,949 - root - INFO - [ChatService] session=dbd1d019 'how does it differ from normal RAG?' -> 'How does GraphRAG differ from traditional or standard Retrieval-Augmented Generation (RAG) systems in terms of architecture, data representation, and retrieval mechanisms?'
+2026-10-21 13:44:49,876 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 13:44:49,936 - root - INFO - [QueryRewriter] '???????????????????????/' -> 'What did the 2017 transformer architecture by Vaswani et al. replace, and with what?'
+2026-10-21 13:44:55,690 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 13:44:55,739 - root - INFO - [ChatService] session=b53c545a '???????????????????????/' -> 'What did the 2017 transformer architecture by Vaswani et al. replace, and with what?'
+2026-10-21 13:45:59,997 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 13:46:00,005 - root - INFO - [QueryRewriter] 'what is the product price' -> 'What is the product price?'
+2026-10-21 13:46:03,273 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 13:46:03,305 - root - INFO - [ChatService] session=b53c545a 'what is the product price' -> 'What is the product price?'
+2026-10-21 14:02:56,745 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 14:02:56,773 - root - INFO - [ChatService] session=b53c545a '???????????????????????/' -> '???????????????????????/'
