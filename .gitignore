@@ -10,3 +10,4 @@ src/logs/
 logs/log.log
 test_search.py
 logs
+logs/log.log
