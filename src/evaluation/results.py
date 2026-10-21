@@ -14,6 +14,7 @@ class EvaluationResult:
     reference_answer: str
     generated_answer: str | None = None
     error: str | None = None
+    searched_query: str | None = None
 
     cosine_similarity: float | None = None
     bertscore_precision: float | None = None
@@ -29,6 +30,7 @@ class EvaluationResult:
             "question": self.question,
             "reference_answer": self.reference_answer,
             "generated_answer": self.generated_answer,
+            "searched_query": self.searched_query,
             "cosine_similarity": _r(self.cosine_similarity),
             "bertscore_precision": _r(self.bertscore_precision),
             "bertscore_recall": _r(self.bertscore_recall),
