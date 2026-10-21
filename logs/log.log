@@ -5413,3 +5413,126 @@ groq.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached
 2026-10-21 13:46:03,305 - root - INFO - [ChatService] session=b53c545a 'what is the product price' -> 'What is the product price?'
 2026-10-21 14:02:56,745 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
 2026-10-21 14:02:56,773 - root - INFO - [ChatService] session=b53c545a '???????????????????????/' -> '???????????????????????/'
+2026-10-21 14:32:43,019 - root - INFO - [QueryRewriter] '???????????????????????/' -> 'What did the 2017 transformer architecture by Vaswani et al. replace, and with what?'
+2026-10-21 14:32:53,423 - root - INFO - [QueryRewriter] '?????' -> '?????'
+2026-10-21 14:32:53,425 - root - INFO - [QueryRewriter] '???????????????????????/' -> '???????????????????????/'
+2026-10-21 14:32:53,425 - root - INFO - [QueryRewriter] '.........' -> '.........'
+2026-10-21 14:32:53,425 - root - INFO - [QueryRewriter] '!!!!!' -> '!!!!!'
+2026-10-21 14:32:53,425 - root - INFO - [QueryRewriter] '@@@@' -> '@@@@'
+2026-10-21 14:33:49,542 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-21 14:33:49,768 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-10-21 14:33:49,923 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:33:49,926 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-21 14:33:49,939 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 14:33:50,091 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:33:50,105 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 14:33:50,122 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-21 14:33:50,278 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:33:50,289 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 14:33:50,485 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:33:50,497 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-21 14:33:50,655 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:33:50,667 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 14:33:50,894 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:51,099 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:51,303 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:51,510 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:51,713 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:51,860 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:52,014 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:52,178 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:52,331 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:33:52,504 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:33:56,938 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:33:57,249 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-21 14:33:57,447 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-21 14:33:59,900 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:34:00,137 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:34:00,151 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-21 14:34:00,313 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:34:00,523 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:34:00,561 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-21 14:34:06,460 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 14:37:10,162 - root - INFO - [QueryRewriter] skipped meaningless input '???????????????????????/'
+2026-10-21 14:37:10,163 - root - INFO - [QueryRewriter] skipped meaningless input '?????'
+2026-10-21 14:37:10,163 - root - INFO - [QueryRewriter] skipped meaningless input '.........'
+2026-10-21 14:37:10,163 - root - INFO - [QueryRewriter] skipped meaningless input '@@@@'
+2026-10-21 14:37:10,163 - root - INFO - [QueryRewriter] skipped meaningless input '!!'
+2026-10-21 14:37:10,164 - root - INFO - [QueryRewriter] rejected unrelated rewrite for 'how does it differ from normal RAG?': 'What did the 2017 transformer architecture by Vaswani et al. replace, and with what?'
+2026-10-21 14:37:10,164 - root - INFO - [QueryRewriter] 'how does it differ from normal RAG?' -> 'How does Agentic RAG differ from traditional RAG systems?'
+2026-10-21 14:37:17,982 - root - INFO - [QueryRewriter] 'how does it differ from normal RAG?' -> 'How does Agentic RAG differ from traditional RAG systems?'
+2026-10-21 14:37:17,991 - root - INFO - [QueryRewriter] 'when was it published?' -> 'When was the History of Artificial Intelligence paper published?'
+2026-10-21 14:37:17,991 - root - INFO - [QueryRewriter] 'wat is agentic rag' -> 'What is Agentic RAG?'
+2026-10-21 14:37:17,992 - root - INFO - [QueryRewriter] rejected unrelated rewrite for 'ãÇ åæ ÇáÐßÇÁ ÇáÇÕØäÇÚí¿': 'What is artificial intelligence (AI)?'
+2026-10-21 14:37:47,235 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-21 14:37:47,632 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:37:47,633 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-21 14:37:47,645 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 14:37:47,818 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:37:47,827 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 14:37:47,828 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-21 14:37:48,053 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:37:48,063 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 14:37:48,210 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:37:48,220 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-21 14:37:48,411 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:37:48,424 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 14:37:48,574 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:48,725 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:48,886 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:49,059 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:49,209 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:49,357 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:49,509 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:49,666 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:49,816 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:37:49,983 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:37:52,974 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:37:53,173 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:53,383 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-21 14:37:55,271 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:37:55,457 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:37:55,470 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-21 14:37:55,624 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:37:55,776 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:37:55,810 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-21 14:40:55,317 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-10-21 14:40:55,650 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:40:55,651 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-21 14:40:55,659 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 14:40:55,859 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:40:55,871 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 14:40:55,873 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from Qwen/Qwen3-Embedding-0.6B.
+2026-10-21 14:40:56,059 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:40:56,069 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/config_sentence_transformers.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fconfig_sentence_transformers.json=&etag=%2276aef3ade63553ebb698fe3c2a3264040ed093f8%22 "HTTP/1.1 200 OK"
+2026-10-21 14:40:56,264 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:40:56,273 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/README.md?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2FREADME.md=&etag=%2200a82ea60dfb1d8aed899c16e2b4f12673cd2f79%22 "HTTP/1.1 200 OK"
+2026-10-21 14:40:56,434 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:40:56,445 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/modules.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2Fmodules.json=&etag=%22952a9b81c0bfd99800fabf352f69c7ccd46c5e43%22 "HTTP/1.1 200 OK"
+2026-10-21 14:40:56,677 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:56,878 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:57,083 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:57,288 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:57,493 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:57,697 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:57,909 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:58,107 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:40:58,313 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:40:58,519 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:41:02,016 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:41:02,202 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-21 14:41:02,367 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-21 14:41:03,739 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:41:03,889 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-21 14:41:03,899 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3-Embedding-0.6B/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3/1_Pooling%2Fconfig.json?%2FQwen%2FQwen3-Embedding-0.6B%2Fresolve%2Fmain%2F1_Pooling%2Fconfig.json=&etag=%22b6291baabbc39f9792d6759883a47d7d5bd0fbcf%22 "HTTP/1.1 200 OK"
+2026-10-21 14:41:04,154 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/resolve/main/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-10-21 14:41:04,353 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B "HTTP/1.1 200 OK"
+2026-10-21 14:41:04,364 - sentence_transformers.base.model - INFO - Loaded 1 prompt with these keys: ['query']
+2026-10-21 14:41:07,428 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 14:41:07,509 - root - INFO - [ChatService] session=99cbc057 'What is Agentic RAG?' -> 'What is Agentic RAG?'
+2026-10-21 14:41:08,749 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 14:41:08,764 - root - INFO - [ChatService] session=99cbc057 'how does it differ from normal RAG?' -> 'how does it differ from normal RAG?'
+2026-10-21 14:41:09,864 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 14:41:09,870 - root - INFO - [ChatService] session=99cbc057 'What is the capital of France?' -> 'What is the capital of France?'
+2026-10-21 14:41:11,419 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-21 14:41:11,426 - root - INFO - [ChatService] session=99cbc057 '???????????????????????/' -> '???????????????????????/'

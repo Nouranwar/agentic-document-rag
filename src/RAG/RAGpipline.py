@@ -31,6 +31,7 @@ class RAGPipeline:
         feedback_weight: float = 0.05,  # how strongly feedback moves the ranking
         candidate_factor: int = 3,      # over-fetch so feedback can reorder candidates
         system_prompt: str = SYSTEM_PROMPT,
+        min_score: float = 0.35,        # drop hits below this cosine similarity
     ):
         self.llm = llm
         self.vector_db = vector_db_provider
@@ -39,6 +40,7 @@ class RAGPipeline:
         self.feedback_weight = feedback_weight
         self.candidate_factor = candidate_factor
         self.system_prompt = system_prompt
+        self.min_score = min_score
         self._interactions: dict[str, dict] = {}
 
     def embed_query(self, query: str) -> np.ndarray:
@@ -83,6 +85,8 @@ class RAGPipeline:
             scored.append((hit, score))
 
         scored.sort(key=lambda x: -x[1])
+        if self.min_score:
+            scored = [pair for pair in scored if pair[1] >= self.min_score]
         return scored[:k]
 
     def retrieve(self, query: str, k: int = 3, filters: dict | None = None) -> list[tuple[str, float]]:
@@ -106,7 +110,13 @@ class RAGPipeline:
             label = f"[{i}] ({source})" if source else f"[{i}]"
             parts.append(f"{label} {hit.text}")
         context = "\n\n".join(parts)
-        prompt = f"Context:\n{context}\n\n"
+        if ranked:
+            prompt = f"Context:\n{context}\n\n"
+        else:
+            prompt = (
+                "Context:\n"
+                "(No relevant context was found in the document collection.)\n\n"
+            )
         if history:
             lines = ["Recent conversation:"]
             for msg in history:

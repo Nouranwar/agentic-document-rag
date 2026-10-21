@@ -4,9 +4,9 @@ Postgres as (a) relational rows in `documents` + `document_chunks`, and
 (b) vectors in `documents_collection` (pgvector) that just point back at chunks.
 
 At query time: optional conversation-aware query rewrite -> embed the query with
-the SAME model -> pgvector cosine search (score = 1 - distance) -> feedback
-re-ranking -> LLM answer using ONLY the retrieved chunks -> saved to
-`chat_sessions` / `chat_messages`.
+the SAME model -> pgvector cosine search (score = 1 - distance) -> drop hits
+below min_score (0.35) -> feedback re-ranking -> LLM answer using ONLY the
+retrieved chunks -> saved to `chat_sessions` / `chat_messages`.
 
 There is NO separate vector database. Vectors live in the same Postgres.
 
@@ -50,7 +50,7 @@ STEP 3 - Ingest (ONLY if you add/change files in docs/)
     - If you interrupt it halfway, the collection is left EMPTY and retrieval
       silently returns nothing. Recovery: just re-run it.
     - It takes ~30-50 minutes for the 339-chunk PDF on CPU. Plan for it.
-  You only need step 3 if the chunking changed or docs changed. 
+  You only need step 3 if the chunking changed or docs changed.
 
 STEP 4 - Chat
 
@@ -77,6 +77,10 @@ STEP 5 (optional) - See what is actually in the DB (pgAdmin or any SQL client):
 The `(rewritten query: ...)` line printed under each answer is the rewriter
 speaking. If it is absent, the rewriter left your question untouched.
 
+if NO chunk scores above min_score (0.35), the answer will say
+the context does not contain the answer and will list no retrieved chunks. That
+is correct behaviour for an off-topic question, not a failure.
+
 
 --------------------------------------------------------------------------------
  3. HOW TO TEST THE CHATBOT
@@ -87,7 +91,8 @@ specific.
 
   1)  What is Agentic RAG?
         EXPECT: an answer sourced from docs/sample.txt, with a
-        "(rewritten query: ...)" line. This proves ingest + retrieval + LLM.
+        "(rewritten query: ...)" line. Top retrieved score ~0.70.
+        This proves ingest + retrieval + LLM.
 
   2)  how does it differ from normal RAG?
         EXPECT: rewritten to something like
@@ -122,14 +127,20 @@ specific.
         EXPECT: "Query rewriting is ON"
 
   9)  What is the capital of France?
-        EXPECT: a REFUSAL ("not in the provided context" / "I don't know").
-        The system prompt says answer only from context. If it ever answers
-        this, the guardrail is broken - treat that as a real failure.
+        EXPECT: a REFUSAL, and (after REV 2) most likely NO retrieved chunks at
+        all, because nothing clears min_score=0.35. If it answers this from
+        general knowledge, the guardrail is broken - treat that as a failure.
+        This is the test that was FAILING before REV 2 on borderline questions.
 
-database proof:
+  10) ??????????????????????/
+        EXPECT (after REV 2): the query is passed through UNCHANGED and the LLM
+        is never called for a rewrite. Before REV 2 this produced a fluent
+        invented question from the conversation history. If you see a
+        "(rewritten query: ...)" line here, the input guard regressed.
 
-  psql-less option:
-    python -c "import psycopg,os;from dotenv import load_dotenv;load_dotenv();c=psycopg.connect(os.getenv('DATABASE_URL'),autocommit=True);print(c.execute('SELECT content, rewritten_query FROM chat_messages WHERE role=%s AND rewritten_query IS NOT NULL ORDER BY id DESC LIMIT 3',('user',)).fetchall())"
+BONUS - database proof (run while the chatbot is open, in another pane):
+
+  python -c "import psycopg,os;from dotenv import load_dotenv;load_dotenv();c=psycopg.connect(os.getenv('DATABASE_URL'),autocommit=True);print(c.execute('SELECT content, rewritten_query FROM chat_messages WHERE role=%s AND rewritten_query IS NOT NULL ORDER BY id DESC LIMIT 3',('user',)).fetchall())"
 
   Or in pgAdmin, this shows the "original vs searched" pair - the single best
   piece of evidence that the rewriting layer works and is traceable:
@@ -175,7 +186,7 @@ Each item: WHAT -> WHY -> HOW IT AFFECTS
     AFFECTS:
       - Nothing breaks: omitting collection_name keeps the old behaviour.
       - If you create a second collection, its name must MATCH at insert time
-        and at search time. A mismatch returns 0 rows, not an error (see [7]).
+        and at search time. A mismatch returns 0 rows, not an error (see [12]).
 
 [3] BATCH EMBEDDING  (src/llm/BaseLLM.py, llmProvider/Qwen.py)
     WHAT: added embed_many(). Base class has a naive per-text loop default;
@@ -203,25 +214,61 @@ Each item: WHAT -> WHY -> HOW IT AFFECTS
 [5] QUERY REWRITING IS CONVERSATION-AWARE  (src/RAG/query_rewriter.py)
     WHAT: rewrite(query, history=None). Prompt includes the last
           `context_messages` (=3) messages. Cache is keyed on
-          sha1(history)+query, not the raw query. Two guards:
-            - output too long / empty -> keep the ORIGINAL question
-            - "looks like an answer" (no "?", and length > 1.5*query+40)
-              -> keep the ORIGINAL question and log the rejection.
+          sha1(history)+query, not the raw query. FOUR guards (two in, two out):
+            IN  - input has no real words ("?????", "....", "@@@@") -> never call
+                  the LLM, return the query unchanged.
+            IN  - empty / disabled -> return unchanged.
+            OUT - output empty or too long (> 3*len(query)+200) -> keep ORIGINAL.
+            OUT - "looks like an answer" (no "?" AND length > 1.5*query+40)
+                  -> keep ORIGINAL, log the rejection.
+            OUT - "unrelated": shares NO word with the input -> keep ORIGINAL,
+                  log the rejection. Catches a fluent invention such as input
+                  "???????????????????????/" becoming "What did the 2017
+                  transformer architecture ... replace, and with what?".
           I also DELETED the `__getattr__` that forwarded unknown attributes
           to the wrapped LLM.
     WHY:  follow-ups like "when was IT published?" embed to meaningless vectors.
-          Rewriting resolves the reference BEFORE embedding.
+          Rewriting resolves the reference BEFORE embedding. The two IN guards
+          exist because the model, given garbage plus a conversation, INVENTS a
+          plausible question - and an invented question is indistinguishable
+          from a good rewrite by any output check alone.
     AFFECTS:
       - ALWAYS pass the RAW llm to RAGPipeline, never the QueryRewritingLLM
         wrapper. The deleted __getattr__ used to make the wrapper look like a
         full provider, which silently rewrote TWICE. This rule is written in
         chat_service.py's docstring. Do not re-add __getattr__.
+      - The unrelated-guard is token-overlap based, so a rewrite that TRANSLATES
+        the question (e.g. Arabic -> English) shares no tokens and is refused.
+        Known, deliberate limitation: falling back to the original is always
+        safe; an invented query is not. Fix only if you add multilingual use.
       - The cache is keyed on history, so the same question in two sessions can
         legitimately rewrite differently - that is intentional, not a bug.
       - Rewriting can be turned off three ways: .env QUERY_REWRITE=false,
         /rewrite off in the CLI, or QueryRewritingLLM(enabled=False).
 
-[6] NEW TABLES: chat_sessions + chat_messages  (migrations/02_chat_history.sql)
+[6] RETRIEVAL NOW HAS A MINIMUM SCORE  (src/RAG/RAGpipline.py)  [REV 2]
+    WHAT: RAGPipeline gained `min_score=0.35`. `_rank` drops every candidate
+          whose (feedback-adjusted) score is below the floor, so a query can
+          legitimately retrieve NOTHING. When that happens, `ask` puts
+          "(No relevant context was found in the document collection.)" in the
+          prompt instead of an empty Context block.
+    WHY:  this was the root cause of "the chatbot didn't obey the system
+          prompt". Retrieval ALWAYS returned the k nearest chunks, however
+          irrelevant, so "answer only from the provided context" had something
+          to work from even for "what is the product price". Verified live
+          before the fix: an off-topic query's BEST hit scored 0.2868 (a
+          1-character PDF page number), versus ~0.70 for a real match.
+    AFFECTS:
+      - Scores are cosine similarity in [0,1] here (vectors are normalised), so
+        0.35 is interpretable. Tune it in one place: the constructor default.
+      - Set min_score=None or 0 to restore the old "always return k" behaviour.
+      - Because retrieval is now allowed to be empty, code that assumed
+        `retrieve(...)` is never empty must handle []. `ask` already does.
+      - This is a blunt instrument: a relevant chunk scoring 0.34 is dropped.
+        It is preferable to a model answering from noise, but a reranker is the
+        real answer (see [16]).
+
+[7] NEW TABLES: chat_sessions + chat_messages  (migrations/02_chat_history.sql)
     WHAT: sessions (UUID PK) and messages (BIGSERIAL PK, FK to session with
           ON DELETE CASCADE, role CHECKed to user/assistant, rewritten_query
           TEXT, retrieved JSONB, metadata JSONB), plus index on
@@ -236,7 +283,7 @@ Each item: WHAT -> WHY -> HOW IT AFFECTS
       - Deleting a session cascades to its messages. Deleting a message is not
         supported by the store API.
 
-[7] FIXED-SIZE CHUNKER IS GONE  [CAUTION - EXPECTED FAILURE]
+[8] FIXED-SIZE CHUNKER IS GONE  [CAUTION - EXPECTED FAILURE]
     WHAT: The class `FixedSizeChunker` no longer exists.
     AFFECTS YOU:
       - Any code/script/notebook importing FixedSizeChunker will crash with
@@ -244,7 +291,7 @@ Each item: WHAT -> WHY -> HOW IT AFFECTS
       - src/ingestion/pipeline.py now imports only BaseChunker; the chunker is
         INJECTED from the caller, so the pipeline itself is unchanged in spirit.
 
-[8] NEW: document soft-delete + audit history  (migrations/03_document_history.sql)
+[9] NEW: document soft-delete + audit history  (migrations/03_document_history.sql)
     WHAT: documents.created_at renamed to uploaded_at; added updated_at and
           deleted_at; the plain UNIQUE(content_hash) was replaced by a PARTIAL
           unique index (unique only WHERE deleted_at IS NULL); added an
@@ -268,7 +315,7 @@ Each item: WHAT -> WHY -> HOW IT AFFECTS
         Those 2 extra rows in audit_log are from MY testing - harmless, and
         themselves proof the trigger works.
 
-[9] EVALUATION CAN A/B TEST THE REWRITER
+[10] EVALUATION CAN A/B TEST THE REWRITER
     (src/evaluation/evaluator.py, results.py, scripts/test_rewrite_ab.py)
     WHAT: Evaluator takes an optional query_rewriter (default None = raw
           question). run(limit=N) for quick runs. EvaluationResult gained
@@ -279,9 +326,11 @@ Each item: WHAT -> WHY -> HOW IT AFFECTS
       - The A/B script writes ONE text file with both passes +
         scripts/test_rewrite_ab.py --limit 5 for a fast run.
       - NOTE: scripts/test_rewrite_ab.py is currently UNTRACKED in git.
+      - NOTE: the A/B was run BEFORE the min_score change. Re-run it if you
+        change min_score, or old numbers stop being comparable.
 
 --------------------------------------------------------------------------------
-5. USEFUL SQL
+ 5. USEFUL SQL
 --------------------------------------------------------------------------------
 -- Sanity: counts must agree
 SELECT (SELECT count(*) FROM document_chunks)       AS chunks,
@@ -289,6 +338,7 @@ SELECT (SELECT count(*) FROM document_chunks)       AS chunks,
        (SELECT vector_dims(vector) FROM documents_collection LIMIT 1) AS dims;
 
 -- The exact query that powers retrieval (text lives in document_chunks)
+-- NOTE: the min_score filter is applied in Python (_rank), not here.
 SELECT c.content AS text, 1 - (v.vector <=> %s::vector) AS score
 FROM documents_collection v
 JOIN document_chunks c ON v.chunk_id = c.id
@@ -301,6 +351,10 @@ SELECT chunk_index, start_char, end_char, left(content, 70)
 FROM document_chunks c JOIN documents d ON d.id = c.document_id
 WHERE d.filename = 'The-History-of-Artificial-Intelligence.pdf'
 ORDER BY chunk_index LIMIT 20;
+
+-- Show the junk chunks
+SELECT chunk_index, length(content), content
+FROM document_chunks WHERE length(content) < 20 ORDER BY chunk_index LIMIT 20;
 
 -- Document history (written by triggers)
 SELECT action, changed_at FROM audit_log
@@ -331,7 +385,7 @@ ORDER BY id DESC LIMIT 10;
       GROQ_MODEL=qwen/qwen3.8-27b
       QUERY_REWRITE=true
 - requirements.txt is a full pip freeze and is MISSING bert-score and requests
-  (see [10]) - install them if you need evaluation/reranking:
+  (see [11]) - install them if you need evaluation/reranking:
       .\rag-env\Scripts\pip install bert-score requests
 
 First-ever run is: docker compose up -d -> scripts/init_db.py ->

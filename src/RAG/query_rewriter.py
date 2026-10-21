@@ -1,9 +1,24 @@
 import hashlib
 import os
+import re
 from dotenv import load_dotenv
 from ..logs.logs import logger
 
 load_dotenv()
+
+MIN_QUERY_WORDS = 1
+MIN_QUERY_CHARS = 2
+
+_WORD_RE = re.compile(r"[a-zA-Z0-9\u0600-\u06FF]+")
+
+
+def _words(text: str) -> set[str]:
+    return {w.lower() for w in _WORD_RE.findall(text or "")}
+
+
+def _is_meaningful(query: str) -> bool:
+    words = _words(query)
+    return len(words) >= MIN_QUERY_WORDS and len(re.sub(r"\W", "", query)) >= MIN_QUERY_CHARS
 
 REWRITE_SYSTEM_PROMPT = (
     "You rewrite a user question so it works better for semantic search over a document "
@@ -66,9 +81,19 @@ class QueryRewritingLLM:
             return False
         return len(rewrite) > 1.5 * len(query) + 40
 
+    @staticmethod
+    def _unrelated(query: str, rewrite: str) -> bool:
+        q_words, r_words = _words(query), _words(rewrite)
+        if not q_words:
+            return True
+        return not (q_words & r_words)
+
     def rewrite(self, query: str, history: list | None = None) -> str:
         query = query.strip()
         if not self.enabled or not query:
+            return query
+        if not _is_meaningful(query):
+            logger.info("[QueryRewriter] skipped meaningless input %r", query)
             return query
         context = history[-self.context_messages:] if history else None
         key = self._cache_key(query, context)
@@ -82,9 +107,12 @@ class QueryRewritingLLM:
         text = resp.content.strip().splitlines()[0].strip(" \"'") if resp and resp.content.strip() else ""
         if (not text
                 or len(text) > 3 * len(query) + 200
-                or self._looks_like_answer(query, text)):
+                or self._looks_like_answer(query, text)
+                or self._unrelated(query, text)):
             if text and self._looks_like_answer(query, text):
                 logger.info("[QueryRewriter] rejected answer-like rewrite for %r", query)
+            elif text and self._unrelated(query, text):
+                logger.info("[QueryRewriter] rejected unrelated rewrite for %r: %r", query, text)
             return query
 
         logger.info("[QueryRewriter] %r -> %r", query, text)
