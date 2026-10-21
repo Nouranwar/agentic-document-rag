@@ -12,7 +12,7 @@ class PGVectorProvider(VectorDBInterface):
         self.db_client = db_client 
         self.default_vector_size = default_vector_size
         self.reranker = None  
-
+        
         self.logger = logging.getLogger("uvicorn")
 
     def connect(self):
@@ -40,7 +40,7 @@ class PGVectorProvider(VectorDBInterface):
         if do_reset:
             self.delete_collection()
 
-        if not self.is_collection_existed():
+        if not self.is_collectio  n_existed():
             self.logger.info("Creating collection: documents_collection")
             with self.db_client.connection() as conn:
                 with conn.cursor() as cur:
@@ -48,7 +48,7 @@ class PGVectorProvider(VectorDBInterface):
                         CREATE TABLE documents_collection (
                             id bigserial PRIMARY KEY,
                             chunk_id UUID NOT NULL REFERENCES document_chunks(id) ON DELETE CASCADE,
-                            vector vector({embedding_size})
+                            vector vector({embedding_size})    
                         )
                     """)
                 conn.commit()
@@ -173,10 +173,10 @@ class PGVectorProvider(VectorDBInterface):
     
         results = self.hybrid_search(query=query, vector=vector, limit=candidates)
 
+        self.reranker = ChunkReranker()
 
-        if self.reranker is None:
-            self.reranker = ChunkReranker()
-        return self.reranker.rerank(query=query, documents=results, top_k=limit)
+        results = self.reranker.rerank(query=query, documents=results, top_k=limit)
+        return results
 
 
 
