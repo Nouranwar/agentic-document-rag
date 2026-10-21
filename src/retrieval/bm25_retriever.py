@@ -31,10 +31,9 @@ class BM25Retriever:
             with conn.cursor() as cur:
                 cur.execute(f"""
                     SELECT c.content AS text
-                    FROM {self.collection_name} v
+                    FROM documents_collection v
                     JOIN document_chunks c ON v.chunk_id = c.id
                     JOIN documents d ON c.document_id = d.id
-                    WHERE d.deleted_at IS NULL
                 """)
                 rows = cur.fetchall()
                 self.chunks = [row[0] for row in rows if row[0]]
