@@ -31,22 +31,17 @@ class ChatService:
         if session_id is None or self.history.get_session(session_id) is None:
             session_id = self.history.create_session(title=question[:80])
 
-        # 1. recent conversation -> context-aware query rewriting
         recent = self.history.get_recent_messages(session_id, limit=self.context_messages)
         rewritten = (
             self.rewriter.rewrite(question, history=recent) if self.rewriter else question
         )
 
-        # 2. persist the user message (original + what will actually be searched)
         self.history.add_user_message(
             session_id, question, rewritten_query=rewritten
         )
 
-        # 3. retrieve + answer (the question is already rewritten, so no second rewrite);
-        #    the recent conversation also goes to the answering LLM so follow-ups make sense
         result = self.rag.ask(rewritten, k=k, filters=filters, history=recent)
 
-        # 4. persist the LLM response with the chunks it was built from
         self.history.add_assistant_message(
             session_id,
             result["answer"] or "",
