@@ -58,11 +58,11 @@ through to too two under until up use used using very via was we well were what 
 will with within without would you your
 """.split())
 
-
+#pdf has been processed and metadata has been extracted
 def bytes_hash(data):
     return hashlib.sha1(data).hexdigest()[:12]
 
-
+#name of file
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_") or "doc"
 
@@ -79,8 +79,7 @@ def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
-
-# ---------------------------------------------------------------- 1. lines with font info
+#reconstruct pdf text from spans, adding spaces where the PDF had a gap between words
 def join_spans(spans):
     out, prev = "", None
     for s in spans:
@@ -92,7 +91,7 @@ def join_spans(spans):
         prev = s
     return out.strip()
 
-
+#Extract text from a PDF while preserving information about each line's page, font size, and bold styling.
 def read_lines(doc):
     lines = []
     for page_no, page in enumerate(doc, start=1):
@@ -106,6 +105,8 @@ def read_lines(doc):
     return lines
 
 
+
+#redundancy removal: drop page numbers and repeated headers/footers (e.g., "Chapter 3" on every page)
 def drop_noise(lines, n_pages):
     """Remove page numbers and running headers/footers."""
     norm = lambda t: re.sub(r"\d+", "#", t.lower())
@@ -119,7 +120,7 @@ def drop_noise(lines, n_pages):
             if not PAGE_NO_RE.fullmatch(l["text"].strip()) and norm(l["text"]) not in repeated]
 
 
-# ---------------------------------------------------------------- 2. headings from font statistics
+#uses font size and bold styling to identify headings.
 def tag_headings(lines):
     weight = Counter()
     for l in lines:
@@ -139,7 +140,7 @@ def tag_headings(lines):
                             and len(t) < 70 and not t.endswith((".", ",", ";", ":")))
     return lines
 
-
+#headings that are split across multiple lines are merged into a single heading, while other lines remain as text lines.
 def group_items(lines):
     """Merge wrapped multi-line headings; everything else stays a text line."""
     items = []
@@ -166,17 +167,20 @@ def heading_levels(items):
 
 # ---------------------------------------------------------------- 3. chapters
 # ch["marks"] = [(text_offset, page, section_title), ...] -> lets us find page/section of any position.
+# Create an empty chapter structure
 def new_chapter(title, page):
     return {"title": title, "text": "", "open": False, "marks": [(0, page, title)]}
 
-
+#Record the location of a page or section boundary within a chapter's text.
 def mark(ch, page, section=None):
     _, last_page, last_sec = ch["marks"][-1]
     section = section or last_sec
     if (page, section) != (last_page, last_sec):
         ch["marks"].append((len(ch["text"]), page, section))
 
-
+#Append a text line to a chapter while joining lines into paragraphs and repairing words broken by PDF line wrapping.
+#exam-
+#ple
 def add_text(ch, text, page):
     """Append a line, re-flowing PDF hard line-breaks into paragraphs (and fixing 'exam-\\nple')."""
     if ch["open"] and not BULLET_RE.match(text):
@@ -195,7 +199,7 @@ def add_subsection(ch, title, page):
     ch["text"] += title + "\n"
     ch["open"] = False
 
-
+#Merge a very short chapter into the previous chapter without losing its content or section-location information.
 def merge_into(prev, ch):
     """Fold a tiny chapter into the previous one so its text isn't lost."""
     base = len(prev["text"])
@@ -245,7 +249,7 @@ def filter_chapters(chapters):
     return [c for c in merged if len(c["text"].strip()) >= MIN_CHUNK_CHARS]
 
 
-# ---------------------------------------------------------------- 4. document info
+#Determine the document's title, author, and total number of pages.
 def doc_info(doc, filename, lines):
     title = ((doc.metadata or {}).get("title") or "").strip()
     if BAD_TITLE.search(title):
@@ -261,7 +265,7 @@ def doc_info(doc, filename, lines):
     }
 
 
-# ---------------------------------------------------------------- 5. chunking
+# Split chapter text into chunks while trying to preserve sentence and word boundaries.
 def chunk_text(text, size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
     """[(start_offset, chunk_text)], cut at sentence/line/word ends, never mid-word."""
     chunks, start, n = [], 0, len(text)
@@ -285,7 +289,7 @@ def chunk_text(text, size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
     return chunks
 
 
-# ---------------------------------------------------------------- 6. keywords (TF-IDF over the doc's own chunks)
+#  keywords (TF-IDF over the doc's own chunks)
 def candidates(text):
     grams = []
     for frag in re.split(r"[.,;:!?()\[\]\"\u201c\u201d\n]+", CITATION_RE.sub(" ", text).lower()):
@@ -298,7 +302,7 @@ def candidates(text):
                 grams.append(f"{w} {words[i + 1]}")
     return grams
 
-
+#Rank keyword candidates for each chunk and select the top keywords.
 def extract_keywords(chunks, k=TOP_KEYWORDS):
     per_chunk = [Counter(candidates(c)) for c in chunks]
     df = Counter(g for c in per_chunk for g in c)
@@ -321,12 +325,14 @@ def extract_keywords(chunks, k=TOP_KEYWORDS):
     return result
 
 
-# ---------------------------------------------------------------- 7. entities (recurring proper nouns + acronyms)
+#  entities (recurring proper nouns + acronyms)
+#Artificial intelligence is a field of
+#computer science.
 def flat_text(text):
     """Re-join lines broken mid-sentence and drop (Author, 2020) citations."""
     return re.sub(r"\s+", " ", CITATION_RE.sub(" ", re.sub(r"(?<![.!?:])\n", " ", text)))
 
-
+# capitalized_runs() finds sequences of capitalized words in the text, which may indicate proper nouns or acronyms. It returns a list of tuples containing the starting index and the list of capitalized words in each run.
 def capitalized_runs(text):
     """[(start, [words])]: runs of Capitalized words separated by one space (Latin, Cyrillic, Greek...)."""
     runs, cur, end = [], None, -2
@@ -343,7 +349,7 @@ def capitalized_runs(text):
             cur = None
     return runs
 
-
+#that is found 2 or more than 2
 def find_entities(full_text):
     """Recurring capitalized names + acronyms. Caseless scripts (Arabic, CJK) rely on the LLM entities instead."""
     full_text = flat_text(full_text)
@@ -454,7 +460,7 @@ def llm_json(llm_fn, prompt):
         raise ValueError("no JSON object in the model answer")
     return json.loads(m.group(0))
 
-
+#Clean a list of values returned by the LLM, remove empty items and duplicates, and enforce a maximum length.
 def clean_list(value, limit, lower=False):
     if not isinstance(value, list):
         return []
@@ -462,6 +468,7 @@ def clean_list(value, limit, lower=False):
     return list(dict.fromkeys(out))[:limit]
 
 
+#Enrich each chapter with an LLM-generated summary, topics, and entities, then optionally generate a summary for the whole document.
 def enrich(chapters, info, llm_fn):
     """Adds ch['llm'] = {summary, topics, entities} per chapter, plus info['summary'/'topics']."""
     failures = 0
@@ -543,7 +550,7 @@ def safe_name(filename):
     stem = os.path.splitext(os.path.basename(filename or "upload.pdf"))[0]
     return (re.sub(r"[^\w\-. ]+", "_", stem).strip() or "upload") + ".pdf"
 
-
+#Coordinate the PDF extraction and metadata-building steps for one PDF.
 def extract_records(data, filename, llm_fn=None):
     doc = pymupdf.open(stream=data, filetype="pdf")
     try:
@@ -567,7 +574,7 @@ def extract_records(data, filename, llm_fn=None):
         doc.close()
     return build_records(chapters, info, filename, bytes_hash(data))
 
-
+#Process a PDF, save its metadata records to JSON, and reuse cached results when the PDF hasn't changed.
 def process_bytes(data, filename, out_dir=OUTPUT_DIR, force=False, use_llm=True, llm_fn=None):
     """PDF bytes -> records, saved to <out_dir>/<name>_metadata.json (skipped if unchanged)."""
     filename = safe_name(filename)
