@@ -31,15 +31,19 @@ class Evaluator:
         metrics: list[BaseMetric],
         results_path,
         retrieval_k: int = 3,
+        query_rewriter=None,
     ) -> None:
         self.data_loader = data_loader
         self.rag_pipeline = rag_pipeline
         self.metrics = metrics
         self.results_path = results_path
         self.retrieval_k = retrieval_k
+        self.query_rewriter = query_rewriter
 
-    def run(self) -> EvaluationSummary:
+    def run(self, limit: int | None = None) -> EvaluationSummary:
         data = self.data_loader.load()
+        if limit is not None:
+            data = data[:limit]
 
         for metric in self.metrics:
             metric.warmup()
@@ -70,9 +74,12 @@ class Evaluator:
             question=question,
             reference_answer=reference,
         )
+        # OFF searches the raw question, ON searches the rewritten one
+        searched = self.query_rewriter.rewrite(question) if self.query_rewriter else question
+        result.searched_query = searched
 
         try:
-            response = self.rag_pipeline.ask(question, k=self.retrieval_k)
+            response = self.rag_pipeline.ask(searched, k=self.retrieval_k)
             generated = response.get("answer").strip()
             if not generated:
                 raise ValueError("RAGPipeline returned an empty answer.")
@@ -106,7 +113,7 @@ def build_evaluator(db: Database) -> Evaluator:
 
     metrics: list[BaseMetric] = [
         CosineSimilarityMetric(embedding_provider=llm),
-        BERTScoreMetric(lang=cfg.BERTSCORE_LANG),
+        BERTScoreMetric(lang=cfg.BERTSCORE_LANG)
     ]
 
     return Evaluator(

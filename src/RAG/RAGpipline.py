@@ -5,6 +5,7 @@ from ..database.vectordb.VectorDBInterface import VectorDBInterface
 from ..llm.BaseLLM import BaseLLMProvider
 from ..logs.logs import logger
 from .feedback import FeedbackStore, chunk_key
+from .query_rewriter import _message_view
 
 SYSTEM_PROMPT = (
     "You are a History of Artificial Intelligence assistant. Answer using only the provided context. "
@@ -30,6 +31,7 @@ class RAGPipeline:
         feedback_weight: float = 0.05,  # how strongly feedback moves the ranking
         candidate_factor: int = 3,      # over-fetch so feedback can reorder candidates
         system_prompt: str = SYSTEM_PROMPT,
+        min_score: float = 0.35,        # drop hits below this cosine similarity
     ):
         self.llm = llm
         self.vector_db = vector_db_provider
@@ -38,6 +40,7 @@ class RAGPipeline:
         self.feedback_weight = feedback_weight
         self.candidate_factor = candidate_factor
         self.system_prompt = system_prompt
+        self.min_score = min_score
         self._interactions: dict[str, dict] = {}
 
     def embed_query(self, query: str) -> np.ndarray:
@@ -82,6 +85,8 @@ class RAGPipeline:
             scored.append((hit, score))
 
         scored.sort(key=lambda x: -x[1])
+        if self.min_score:
+            scored = [pair for pair in scored if pair[1] >= self.min_score]
         return scored[:k]
 
     def retrieve(self, query: str, k: int = 3, filters: dict | None = None) -> list[tuple[str, float]]:
@@ -94,7 +99,7 @@ class RAGPipeline:
 
     # ---------- answering ----------
     def ask(self, question: str, k: int = 3, filters: dict | None = None,
-            rejected: dict | None = None) -> dict:
+            rejected: dict | None = None, history: list | None = None) -> dict:
         # 1. retrieve from the DB with feedback re-ranking
         ranked = self._rank(self.embed_query(question), k, filters)
 
@@ -105,7 +110,20 @@ class RAGPipeline:
             label = f"[{i}] ({source})" if source else f"[{i}]"
             parts.append(f"{label} {hit.text}")
         context = "\n\n".join(parts)
-        prompt = f"Context:\n{context}\n\nQuestion: {question}"
+        if ranked:
+            prompt = f"Context:\n{context}\n\n"
+        else:
+            prompt = (
+                "Context:\n"
+                "(No relevant context was found in the document collection.)\n\n"
+            )
+        if history:
+            lines = ["Recent conversation:"]
+            for msg in history:
+                view = _message_view(msg)
+                lines.append(f"{view['role']}: {view['content']}")
+            prompt += "\n".join(lines) + "\n\n"
+        prompt += f"Question: {question}"
 
         if rejected:  # retry after a negative rating
             prompt += f"\n\nThe user was NOT satisfied with this previous answer:\n{rejected['answer']}\n"
@@ -127,6 +145,7 @@ class RAGPipeline:
             "chunk_keys": [chunk_key(hit.text) for hit, _ in ranked],
             "k": k,
             "filters": filters,
+            "history": history,
         }
         return {
             "interaction_id": interaction_id,
@@ -156,4 +175,5 @@ class RAGPipeline:
             k=i["k"] + extra_k,
             filters=i.get("filters"),
             rejected={"answer": i["answer"], "comment": comment},
+            history=i.get("history"),
         )

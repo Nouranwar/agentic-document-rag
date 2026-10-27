@@ -1,5 +1,5 @@
 from ..configdb import settings
-from src.ingestion.chunker import BaseChunker, FixedSizeChunker
+from src.ingestion.chunker import BaseChunker
 from src.ingestion.cleaner import BaseCleaner, TextCleaner
 from src.ingestion.loaders import LoaderFactory
 from src.models import ProcessedDocument

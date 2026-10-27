@@ -19,7 +19,7 @@ class QwenProvider(BaseLLMProvider):
         super().__init__(
             embed_model_name=embed_model_name,
             model_name=model_name or os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
-            api_key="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" or os.getenv("GROQ_API_KEY"),
+            api_key=api_key or os.getenv("GROQ_API_KEY"),
             timeout=timeout,
             **kwargs,)
         if not self.api_key:
@@ -102,3 +102,22 @@ class QwenProvider(BaseLLMProvider):
             model=self.embed_model_name,
             provider="qwen",
         )
+
+    def embed_many(self, texts: list[str], batch_size: int = 32,
+                   show_progress: bool = True) -> list[EmbeddingResponse | None]:
+        if not texts:
+            return []
+        vectors = self.embedder.encode(
+            list(texts),
+            normalize_embeddings=True,
+            batch_size=batch_size,
+            show_progress_bar=show_progress,
+        )
+        return [
+            EmbeddingResponse(
+                embedding=vector.tolist(),
+                model=self.embed_model_name,
+                provider="qwen",
+            )
+            for vector in vectors
+        ]

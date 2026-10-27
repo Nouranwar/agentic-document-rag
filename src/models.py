@@ -34,6 +34,18 @@ class ProcessedDocument:
     chunks: list[DocumentChunk]
 
 @dataclass
+class ChatMessage:
+    session_id: str
+    role: str
+    content: str
+    id: int | None = None
+    rewritten_query: str | None = None
+    retrieved: list[dict] = field(default_factory=list)
+    metadata: dict[str, Any] = field(default_factory=dict)
+    created_at: Any = None
+
+
+@dataclass
 class AuditEntry:
     id: int
     entity_type: str

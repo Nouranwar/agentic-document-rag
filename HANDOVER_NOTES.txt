@@ -1,0 +1,392 @@
+Documents (.pdf/.docx/.txt/.md) -> cleaned -> chunked with RecursiveChunker(500,50)
+-> embedded locally with Qwen/Qwen3-Embedding-0.6B (1024 dims) -> stored in
+Postgres as (a) relational rows in `documents` + `document_chunks`, and
+(b) vectors in `documents_collection` (pgvector) that just point back at chunks.
+
+At query time: optional conversation-aware query rewrite -> embed the query with
+the SAME model -> pgvector cosine search (score = 1 - distance) -> drop hits
+below min_score (0.35) -> feedback re-ranking -> LLM answer using ONLY the
+retrieved chunks -> saved to `chat_sessions` / `chat_messages`.
+
+There is NO separate vector database. Vectors live in the same Postgres.
+
+Live state right now:
+  documents            2      (1 PDF of 121,238 chars + 1 txt of 92 chars)
+  document_chunks      340    (339 from the PDF, 1 from the txt)
+  documents_collection 340    rows, 1024 dims each
+  chat_sessions        6
+  chat_messages        50
+  audit_log            4
+  migrations applied   01_init, 02_chat_history, 03_document_history
+
+
+--------------------------------------------------------------------------------
+ 1. HOW TO RUN IT (copy-paste, in order)
+--------------------------------------------------------------------------------
+STEP 1 - Database (Docker Desktop must be running and NOT paused)
+
+  docker compose up -d
+  docker ps
+    # expect: agentic_rag_pgvector_db  Up ...  0.0.0.0:5434->5432/tcp
+
+  [CAUTION] The DB is on port 5434, NOT 5432. Port 5432 on this machine is a
+  different native PostgreSQL instance. If Docker Desktop gets paused, the port
+  mapping goes stale and every connection fails. Fix: unpause / restart the
+  container. This is the #1 setup problem.
+
+STEP 2 - Migrations (safe to re-run; applied ones are skipped)
+
+  python scripts/init_db.py
+    # -> "Applied migrations: none (already up to date)" when nothing is pending
+    # Creates: documents, document_chunks, chat_sessions, chat_messages,
+    #          audit_log, active_chunks (view), schema_migrations
+
+STEP 3 - Ingest (ONLY if you add/change files in docs/)
+
+  python scripts/ingest_doc.py
+
+  This script DROPS and REBUILDS the whole `documents_collection`. It re-embeds
+  every chunk from scratch. Two consequences:
+    - If you interrupt it halfway, the collection is left EMPTY and retrieval
+      silently returns nothing. Recovery: just re-run it.
+    - It takes ~30-50 minutes for the 339-chunk PDF on CPU. Plan for it.
+  You only need step 3 if the chunking changed or docs changed.
+
+STEP 4 - Chat
+
+  python inference.py
+
+STEP 5 (optional) - See what is actually in the DB (pgAdmin or any SQL client):
+  Host 127.0.0.1  Port 5434  User postgres  Pass postgres  DB rag_db
+
+--------------------------------------------------------------------------------
+ 2. CHATBOT COMMANDS
+--------------------------------------------------------------------------------
+
+  <any question>        normal RAG answer + retrieved chunks with scores
+  /new                  start a fresh session (next turn creates a new row in
+                        chat_sessions; the old transcript is kept in the DB)
+  /history              print this session's transcript from Postgres, and next
+                        to each user turn print "(searched for: ...)" whenever
+                        the rewritten query differs from what you typed
+  /rewrite on           turn query rewriting ON  at runtime
+  /rewrite off          turn query rewriting OFF at runtime
+  /rewrite              (no arg) just tells you the current state
+  exit  or  quit        leave
+
+The `(rewritten query: ...)` line printed under each answer is the rewriter
+speaking. If it is absent, the rewriter left your question untouched.
+
+if NO chunk scores above min_score (0.35), the answer will say
+the context does not contain the answer and will list no retrieved chunks. That
+is correct behaviour for an off-topic question, not a failure.
+
+
+--------------------------------------------------------------------------------
+ 3. HOW TO TEST THE CHATBOT
+--------------------------------------------------------------------------------
+
+Run inference.py and type EXACTLY this, in order. Each line tests something
+specific.
+
+  1)  What is Agentic RAG?
+        EXPECT: an answer sourced from docs/sample.txt, with a
+        "(rewritten query: ...)" line. Top retrieved score ~0.70.
+        This proves ingest + retrieval + LLM.
+
+  2)  how does it differ from normal RAG?
+        EXPECT: rewritten to something like
+        "How does Agentic RAG differ from traditional RAG systems?"
+        This is the PRONOUN TEST. "it" must become "Agentic RAG" because the
+        rewriter can see turn 1. THIS IS THE WHOLE POINT OF THE REWRITER.
+
+  3)  /history
+        EXPECT: both turns, and the user turn shows "(searched for: ...)".
+        This proves the transcript is stored in Postgres and read back.
+
+  4)  /new
+        EXPECT: "Started a new session."
+
+  5)  how does it differ from normal RAG?
+        SAME QUESTION, but now with NO conversation context.
+        EXPECT: the rewrite is now WRONG. In my testing it produced
+        "How does GraphRAG differ from traditional ..." - the model INVENTED a
+        referent ("GraphRAG") because the pronoun "it" had nothing to attach to.
+        This is not a bug in my code, it is the failure mode the rewriter
+        exists to prevent. Great demo, but be ready for it.
+
+  6)  /rewrite off
+        EXPECT: "Query rewriting is OFF"
+
+  7)  how does it differ from normal RAG?
+        EXPECT: no "(rewritten query: ...)" line, and the raw 6-word question
+        goes straight to the vector index. Watch the retrieved scores drop and
+        the chunks become unrelated. This is rewriting OFF doing damage.
+
+  8)  /rewrite on
+        EXPECT: "Query rewriting is ON"
+
+  9)  What is the capital of France?
+        EXPECT: a REFUSAL, and (after REV 2) most likely NO retrieved chunks at
+        all, because nothing clears min_score=0.35. If it answers this from
+        general knowledge, the guardrail is broken - treat that as a failure.
+        This is the test that was FAILING before REV 2 on borderline questions.
+
+  10) ??????????????????????/
+        EXPECT (after REV 2): the query is passed through UNCHANGED and the LLM
+        is never called for a rewrite. Before REV 2 this produced a fluent
+        invented question from the conversation history. If you see a
+        "(rewritten query: ...)" line here, the input guard regressed.
+
+BONUS - database proof (run while the chatbot is open, in another pane):
+
+  python -c "import psycopg,os;from dotenv import load_dotenv;load_dotenv();c=psycopg.connect(os.getenv('DATABASE_URL'),autocommit=True);print(c.execute('SELECT content, rewritten_query FROM chat_messages WHERE role=%s AND rewritten_query IS NOT NULL ORDER BY id DESC LIMIT 3',('user',)).fetchall())"
+
+  Or in pgAdmin, this shows the "original vs searched" pair - the single best
+  piece of evidence that the rewriting layer works and is traceable:
+
+    SELECT content AS original, rewritten_query AS searched, created_at
+    FROM chat_messages
+    WHERE role = 'user' AND rewritten_query IS NOT NULL
+          AND rewritten_query <> content
+    ORDER BY id DESC LIMIT 5;
+
+
+--------------------------------------------------------------------------------
+ 4. WHAT I CHANGED
+--------------------------------------------------------------------------------
+
+Each item: WHAT -> WHY -> HOW IT AFFECTS
+
+[1] THE CHUNKER WAS REPLACED  (src/ingestion/chunker.py)
+    WHAT: FixedSizeChunker -> RecursiveChunker. Splits on paragraphs ("\n\n"),
+          then lines, then sentences (". "), then spaces, then hard-cut as a
+          last resort. Overlap is snapped to the nearest whitespace so it never
+          cuts a word in half. Records start_char/end_char per chunk.
+    WHY:  The old one cut at fixed character offsets, so chunks began mid-word.
+          Verified: it produced a chunk starting "eplaced" (the word "replaced"
+          with 2 letters cut off) and one starting " formal rules." - mid
+          sentence. Embeddings of fragments like that are noise, and no
+          retrieval can recover meaning destroyed at ingestion.
+    AFFECTS:
+      - EXISTING CHUNKS/VECTORS ARE STALE. The 340 stored vectors were built
+        with the CURRENT recursive chunker (with 1-char PDF page-number chunks),
+        but if you ever change chunk_size/overlap you MUST re-run step 3.
+      - Chunking params are duplicated: scripts/ingest_doc.py hard-codes
+        RecursiveChunker(500, 50) while src/configdb.py says chunk_size=1000,
+        chunk_overlap=100. THE SCRIPT WINS. [OPEN] collapse to one place.
+
+[2] THE VECTOR DB METHODS NOW TAKE A COLLECTION NAME  (.../PGVectorProvider.py)
+    WHAT: every method gained `collection_name: str | None = None`, resolved by
+          a `_table()` helper that falls back to the provider default.
+          create_collection also takes embedding_size and logs it.
+    WHY:  the collection used to be hard-wired on the instance, so you could not
+          create a second collection (e.g. an eval collection) without editing
+          code and restarting.
+    AFFECTS:
+      - Nothing breaks: omitting collection_name keeps the old behaviour.
+      - If you create a second collection, its name must MATCH at insert time
+        and at search time. A mismatch returns 0 rows, not an error (see [12]).
+
+[3] BATCH EMBEDDING  (src/llm/BaseLLM.py, llmProvider/Qwen.py)
+    WHAT: added embed_many(). Base class has a naive per-text loop default;
+          QwenProvider overrides it with one real batched encode(batch_size=32).
+          Ingestion now uses it.
+    WHY:  the old loop called the model once per chunk, throwing away
+          sentence-transformers' mini-batching.
+    AFFECTS:
+      - embed_many returns a LIST parallel to the input list. If you add a
+        provider, you get the slow default unless you override it.
+      - normalize_embeddings=True is load-bearing: the SQL score
+        `1 - (vector <=> query)` is only meaningful because vectors are unit
+        length. Do NOT turn this off.
+
+[4] SECRETS MOVED OUT OF SOURCE
+    WHAT: removed a hard-coded Groq API key from Qwen.py; ingest_doc.py and
+          inference.py now use settings.require_database_url() instead of a
+          hard-coded DSN.
+    WHY:  keys/DSNs do not belong in git.
+    AFFECTS :
+      - A `.env` file is REQUIRED. Required keys: GROQ_API_KEY, DATABASE_URL,
+        optional GROQ_MODEL, optional QUERY_REWRITE.
+      - .env is gitignored, so a fresh clone has NO .env. Copy .env.example.
+
+[5] QUERY REWRITING IS CONVERSATION-AWARE  (src/RAG/query_rewriter.py)
+    WHAT: rewrite(query, history=None). Prompt includes the last
+          `context_messages` (=3) messages. Cache is keyed on
+          sha1(history)+query, not the raw query. FOUR guards (two in, two out):
+            IN  - input has no real words ("?????", "....", "@@@@") -> never call
+                  the LLM, return the query unchanged.
+            IN  - empty / disabled -> return unchanged.
+            OUT - output empty or too long (> 3*len(query)+200) -> keep ORIGINAL.
+            OUT - "looks like an answer" (no "?" AND length > 1.5*query+40)
+                  -> keep ORIGINAL, log the rejection.
+            OUT - "unrelated": shares NO word with the input -> keep ORIGINAL,
+                  log the rejection. Catches a fluent invention such as input
+                  "???????????????????????/" becoming "What did the 2017
+                  transformer architecture ... replace, and with what?".
+          I also DELETED the `__getattr__` that forwarded unknown attributes
+          to the wrapped LLM.
+    WHY:  follow-ups like "when was IT published?" embed to meaningless vectors.
+          Rewriting resolves the reference BEFORE embedding. The two IN guards
+          exist because the model, given garbage plus a conversation, INVENTS a
+          plausible question - and an invented question is indistinguishable
+          from a good rewrite by any output check alone.
+    AFFECTS:
+      - ALWAYS pass the RAW llm to RAGPipeline, never the QueryRewritingLLM
+        wrapper. The deleted __getattr__ used to make the wrapper look like a
+        full provider, which silently rewrote TWICE. This rule is written in
+        chat_service.py's docstring. Do not re-add __getattr__.
+      - The unrelated-guard is token-overlap based, so a rewrite that TRANSLATES
+        the question (e.g. Arabic -> English) shares no tokens and is refused.
+        Known, deliberate limitation: falling back to the original is always
+        safe; an invented query is not. Fix only if you add multilingual use.
+      - The cache is keyed on history, so the same question in two sessions can
+        legitimately rewrite differently - that is intentional, not a bug.
+      - Rewriting can be turned off three ways: .env QUERY_REWRITE=false,
+        /rewrite off in the CLI, or QueryRewritingLLM(enabled=False).
+
+[6] RETRIEVAL NOW HAS A MINIMUM SCORE  (src/RAG/RAGpipline.py)  [REV 2]
+    WHAT: RAGPipeline gained `min_score=0.35`. `_rank` drops every candidate
+          whose (feedback-adjusted) score is below the floor, so a query can
+          legitimately retrieve NOTHING. When that happens, `ask` puts
+          "(No relevant context was found in the document collection.)" in the
+          prompt instead of an empty Context block.
+    WHY:  this was the root cause of "the chatbot didn't obey the system
+          prompt". Retrieval ALWAYS returned the k nearest chunks, however
+          irrelevant, so "answer only from the provided context" had something
+          to work from even for "what is the product price". Verified live
+          before the fix: an off-topic query's BEST hit scored 0.2868 (a
+          1-character PDF page number), versus ~0.70 for a real match.
+    AFFECTS:
+      - Scores are cosine similarity in [0,1] here (vectors are normalised), so
+        0.35 is interpretable. Tune it in one place: the constructor default.
+      - Set min_score=None or 0 to restore the old "always return k" behaviour.
+      - Because retrieval is now allowed to be empty, code that assumed
+        `retrieve(...)` is never empty must handle []. `ask` already does.
+      - This is a blunt instrument: a relevant chunk scoring 0.34 is dropped.
+        It is preferable to a model answering from noise, but a reranker is the
+        real answer (see [16]).
+
+[7] NEW TABLES: chat_sessions + chat_messages  (migrations/02_chat_history.sql)
+    WHAT: sessions (UUID PK) and messages (BIGSERIAL PK, FK to session with
+          ON DELETE CASCADE, role CHECKed to user/assistant, rewritten_query
+          TEXT, retrieved JSONB, metadata JSONB), plus index on
+          (session_id, id DESC).
+    WHY:  session-based conversations, and traceability - the original question
+          and the exact SEARCHED query are stored side by side, so you can tell
+          whether a bad answer was a retrieval failure or a bad rewrite.
+    AFFECTS:
+      - chat_messages.retrieved holds the {text, score} chunks each answer was
+        built from. Useful for auditing; it is a snapshot and will not change
+        even if you re-ingest.
+      - Deleting a session cascades to its messages. Deleting a message is not
+        supported by the store API.
+
+[8] FIXED-SIZE CHUNKER IS GONE  [CAUTION - EXPECTED FAILURE]
+    WHAT: The class `FixedSizeChunker` no longer exists.
+    AFFECTS YOU:
+      - Any code/script/notebook importing FixedSizeChunker will crash with
+        ImportError. Grep for it if something breaks unexpectedly.
+      - src/ingestion/pipeline.py now imports only BaseChunker; the chunker is
+        INJECTED from the caller, so the pipeline itself is unchanged in spirit.
+
+[9] NEW: document soft-delete + audit history  (migrations/03_document_history.sql)
+    WHAT: documents.created_at renamed to uploaded_at; added updated_at and
+          deleted_at; the plain UNIQUE(content_hash) was replaced by a PARTIAL
+          unique index (unique only WHERE deleted_at IS NULL); added an
+          `active_chunks` view; promoted start_char/end_char to NOT NULL
+          columns with a CHECK; added audit_log + triggers.
+    WHY:  "active" needed a definition, re-uploading a deleted document had to
+          stay possible, and document history had to be unbypassable.
+    AFFECTS:
+      - "Active" now means `deleted_at IS NULL`. Every query filters on it.
+        If you write a new query, you MUST include it or you will retrieve
+        deleted documents.
+      - Re-uploading the identical content of a DELETED document is allowed.
+        Re-uploading identical content of a LIVE document raises
+        DuplicateDocumentError.
+      - audit_log is written by DATABASE TRIGGERS, not by Python. Deletes made
+        directly in pgAdmin are still recorded. Never write to audit_log
+        manually - you would be falsifying the trail.
+      - The audit trigger records the action by comparing old/new deleted_at:
+        NULL->value = soft_delete, value->NULL = restore, else update.
+      - Verified live: create / soft_delete / restore all appear for sample.txt.
+        Those 2 extra rows in audit_log are from MY testing - harmless, and
+        themselves proof the trigger works.
+
+[10] EVALUATION CAN A/B TEST THE REWRITER
+    (src/evaluation/evaluator.py, results.py, scripts/test_rewrite_ab.py)
+    WHAT: Evaluator takes an optional query_rewriter (default None = raw
+          question). run(limit=N) for quick runs. EvaluationResult gained
+          searched_query, persisted to JSON.
+    WHY:  a toggle is worthless without a number.
+    AFFECTS:
+      - Existing evaluation results stay comparable because the default is None.
+      - The A/B script writes ONE text file with both passes +
+        scripts/test_rewrite_ab.py --limit 5 for a fast run.
+      - NOTE: scripts/test_rewrite_ab.py is currently UNTRACKED in git.
+      - NOTE: the A/B was run BEFORE the min_score change. Re-run it if you
+        change min_score, or old numbers stop being comparable.
+
+--------------------------------------------------------------------------------
+ 5. USEFUL SQL
+--------------------------------------------------------------------------------
+-- Sanity: counts must agree
+SELECT (SELECT count(*) FROM document_chunks)       AS chunks,
+       (SELECT count(*) FROM documents_collection)  AS vectors,
+       (SELECT vector_dims(vector) FROM documents_collection LIMIT 1) AS dims;
+
+-- The exact query that powers retrieval (text lives in document_chunks)
+-- NOTE: the min_score filter is applied in Python (_rank), not here.
+SELECT c.content AS text, 1 - (v.vector <=> %s::vector) AS score
+FROM documents_collection v
+JOIN document_chunks c ON v.chunk_id = c.id
+JOIN documents       d ON c.document_id = d.id
+WHERE d.deleted_at IS NULL
+ORDER BY score DESC LIMIT 5;
+
+-- All chunks of one document, in order, with their source offsets
+SELECT chunk_index, start_char, end_char, left(content, 70)
+FROM document_chunks c JOIN documents d ON d.id = c.document_id
+WHERE d.filename = 'The-History-of-Artificial-Intelligence.pdf'
+ORDER BY chunk_index LIMIT 20;
+
+-- Show the junk chunks
+SELECT chunk_index, length(content), content
+FROM document_chunks WHERE length(content) < 20 ORDER BY chunk_index LIMIT 20;
+
+-- Document history (written by triggers)
+SELECT action, changed_at FROM audit_log
+WHERE entity_type='document' ORDER BY changed_at DESC;
+
+-- Active vs all chunks (soft-delete check)
+SELECT (SELECT count(*) FROM active_chunks) AS active,
+       (SELECT count(*) FROM document_chunks) AS all_chunks;
+
+-- Original question vs actually-searched query (best evidence for the rewriter)
+SELECT content AS original, rewritten_query AS searched
+FROM chat_messages
+WHERE role='user' AND rewritten_query IS NOT NULL
+      AND rewritten_query <> content
+ORDER BY id DESC LIMIT 10;
+
+--------------------------------------------------------------------------------
+ 6. ENVIRONMENT REQUIREMENTS
+--------------------------------------------------------------------------------
+
+- Python 3.13 (venv at rag-env/, gitignored - recreate with
+  python -m venv rag-env && .\rag-env\Scripts\pip install -r requirements.txt)
+- Docker Desktop with the pgvector container (docker compose up -d)
+- .env in the repo root with at least:
+      GROQ_API_KEY=gsk_...
+      DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5434/rag_db
+  and optionally:
+      GROQ_MODEL=qwen/qwen3.8-27b
+      QUERY_REWRITE=true
+- requirements.txt is a full pip freeze and is MISSING bert-score and requests
+  (see [11]) - install them if you need evaluation/reranking:
+      .\rag-env\Scripts\pip install bert-score requests
+
+First-ever run is: docker compose up -d -> scripts/init_db.py ->
+scripts/ingest_doc.py (only if docs/ has files) -> inference.py
