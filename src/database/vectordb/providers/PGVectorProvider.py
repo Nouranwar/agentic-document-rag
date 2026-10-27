@@ -204,6 +204,15 @@ class PGVectorProvider(VectorDBInterface):
 
     hyprid_search = hybrid_search
 
+    def search_and_rerank(self, query: str, vector: list, reranker=None, k: int = 5, candidates: int = 15,collection_name: str | None = None) -> list:
+        hits = self.hybrid_search(query=query, vector=vector,
+                                  limit=candidates, collection_name=collection_name)
+        if not hits:
+            return []
+        if reranker is not None:
+            return reranker.rerank(query=query, documents=hits, top_k=k)
+        return hits[:k]
+
 
 
 
