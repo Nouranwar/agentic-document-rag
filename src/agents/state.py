@@ -34,11 +34,18 @@ class SupervisorState(TypedDict, total=False):
 
 class RetrievalState(TypedDict, total=False):
     task: str
+    query: str
     sub_queries: list[str]
     candidates: list[Citation]
+    chunks: list[Citation]
     relevant: list[Citation]
     answer: str
     reflection: dict
     rewrites: int
+    generations: int
     regenerations: int
     status: Literal["ok", "no_answer", "error"]
+    citations: list[Citation]
+    feedback: str
+    grounded: bool
+    useful: bool

@@ -4,15 +4,21 @@ from src.retrieval.reranker import ChunkReranker
 
 
 def make_retrieval_tools(vector_db, llm, reranker=None):
-  
+    if reranker is None:
+        reranker = ChunkReranker()
+
     @tool
     def search_documents(query: str, k: int = 5, candidates: int = 15):
         """Search documents using hybrid search + reranking."""
         emb = llm.embed_safe(query, is_query=True)
         if emb is None:
             raise RuntimeError("Query embedding failed")
-        return vector_db.search_and_rerank(query=query, vector=emb.embedding,
-            reranker=ChunkReranker(), k=k, candidates=candidates,
+        return vector_db.search_and_rerank(
+            query=query,
+            vector=emb.embedding,
+            reranker=reranker,
+            k=k,
+            candidates=candidates,
         )
 
     @tool

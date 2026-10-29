@@ -21,6 +21,10 @@ GROQ_MODEL=qwen/qwen3.8-27b
 QUERY_REWRITE=true
 ```
 
+The agent workflow uses `qwen/qwen3-32b` for fast routing calls by default.
+Override it with `AGENT_FAST_MODEL` if your Groq account uses a different
+available model.
+
 > The database is **port 5434** (not the default 5432), user/password `postgres`/`postgres`,
 > database `rag_db`. pgAdmin must use the same values — port 5432 on this machine is a
 > different, native PostgreSQL 18 instance. Keep Docker Desktop **unpaused** while using
@@ -163,4 +167,3 @@ understands follow-ups, not just the retriever.
 
 With rewriting **off**, the raw question goes straight to retrieval (you can still see
 this mode in evaluation runs: `Evaluator` records both `question` and `searched_query`).
-

@@ -1,5 +1,6 @@
 import os
 import re
+import torch
 from groq import Groq
 from sentence_transformers import SentenceTransformer
 from ..BaseLLM import BaseLLMProvider, EmbeddingResponse, LLMResponse
@@ -36,10 +37,9 @@ class QwenProvider(BaseLLMProvider):
     def embedder(self) -> SentenceTransformer:
         # lazy load: the model is heavy, so only load it when embed() is called and save it in the memory
         if self._embedder is None:
-            self._embedder = SentenceTransformer(self.embed_model_name)
-        #first call of the embeder will enter the if condition 
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            self._embedder = SentenceTransformer(self.embed_model_name, device=device)
         return self._embedder
-    
 
     def is_available(self) -> bool:
         try:
@@ -95,7 +95,9 @@ class QwenProvider(BaseLLMProvider):
         # Qwen3-Embedding is instruction-aware: queries use the "query" prompt
         # which tells the model that this text is a search query.
         extra = {"prompt_name": "query"} if is_query else {}
-        vector = self.embedder.encode(text, normalize_embeddings=True, **extra)
+        vector = self.embedder.encode(
+            text, normalize_embeddings=True, show_progress_bar=False, **extra
+        )
 
         return EmbeddingResponse(
             embedding=vector.tolist(),
@@ -104,7 +106,7 @@ class QwenProvider(BaseLLMProvider):
         )
 
     def embed_many(self, texts: list[str], batch_size: int = 32,
-                   show_progress: bool = True) -> list[EmbeddingResponse | None]:
+                   show_progress: bool = False) -> list[EmbeddingResponse | None]:
         if not texts:
             return []
         vectors = self.embedder.encode(
